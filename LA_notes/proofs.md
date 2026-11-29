@@ -1,5 +1,5 @@
-# Linear Algebra Proofs Compendium (Midterm II Master Reference)
-*Comprehensive Exam Proofs: Vectors in $\mathbb{R}^n$ through Linear Transformations*
+# Linear Algebra Proofs Compendium (Master Exam Reference)
+*Comprehensive Exam Proofs: Vectors in $\mathbb{R}^n$, Vector Spaces, Linear Transformations & Inner Product Spaces*
 
 ---
 
@@ -46,6 +46,16 @@
 30. [Theorem: The Trivial Kernel Test for One-to-One Linear Transformations](#theorem-the-trivial-kernel-test-for-one-to-one-linear-transformations)
 31. [Theorem: Composition of Linear Transformations is Linear & Matrix Product Rule](#theorem-composition-of-linear-transformations-is-linear--matrix-product-rule)
 32. [Theorem: General Rank-Nullity Theorem & Equal-Dimension Equivalence](#theorem-general-rank-nullity-theorem--equal-dimension-equivalence)
+
+### Part VI: General Inner Product Spaces, Angles & Cauchy-Schwarz
+33. [Theorem: Integral Inner Product on $C[a,b]$ & Matrix-Generated Inner Product](#theorem-integral-inner-product-on-cab--matrix-generated-inner-product)
+34. [Theorem: General Cauchy-Schwarz Inequality (Critical-Point Proof, Orthogonal Decomposition Proof & $C[0,1]$ Bound)](#theorem-general-cauchy-schwarz-inequality)
+35. [Theorem: Strict Equality Condition for the Vector Triangle Inequality ($c > 0$)](#theorem-strict-equality-condition-for-the-vector-triangle-inequality)
+36. [Theorem: Planar Triangle Construction Validity & Law of Cosines Angle Formula](#theorem-planar-triangle-construction-validity--law-of-cosines-angle-formula)
+37. [Theorem 6.3.3: Orthogonal Set of Nonzero Vectors Is Linearly Independent](#theorem-633-orthogonal-set-of-nonzero-vectors-is-linearly-independent)
+38. [Theorem: Coordinates in an Orthonormal Basis ($c_i = \langle \mathbf{x}, \mathbf{e}_i \rangle$)](#theorem-coordinates-in-an-orthonormal-basis)
+39. [Theorem: Projection Decomposition & Gram-Schmidt Orthogonality](#theorem-projection-decomposition--gram-schmidt-orthogonality)
+40. [Theorem: Determinant of an Orthogonal Matrix ($\det(A) = \pm 1$)](#theorem-determinant-of-an-orthogonal-matrix)
 
 ---
 
@@ -969,5 +979,205 @@ $$T \text{ is one-to-one} \iff \ker(T) = \{\mathbf{0}\} \iff \text{nullity}(T) =
 By Part (a) (Rank-Nullity Theorem):
 $$\text{nullity}(T) = 0 \iff \text{rank}(T) = n - 0 = n = \dim(W)$$
 Since $R(T)$ is a subspace of the finite-dimensional space $W$, $\dim(R(T)) = \dim(W)$ if and only if $R(T) = W$, which is the exact definition of $T$ being **onto**.
+
+$$\blacksquare$$
+
+---
+
+# Part VI: General Inner Product Spaces, Angles & Cauchy-Schwarz
+
+---
+
+## Theorem: Integral Inner Product on $C[a,b]$ & Matrix-Generated Inner Product
+> **Lecture Reference:** Lecture 17 (Sajal Rana, Slides 9–13)
+
+### Statement
+> * **(a) Function Space $C[a,b]$:** For continuous functions $f, g \in C[a,b]$, $\langle f, g \rangle = \int_a^b f(x)g(x)\,dx$ defines a valid inner product on $C[a,b]$.
+> * **(b) Matrix-Generated Inner Product on $\mathbb{R}^n$:** If $A$ is an **invertible** $n \times n$ matrix, $\langle \mathbf{u}, \mathbf{v} \rangle = A\mathbf{u} \cdot A\mathbf{v} = \mathbf{v}^T A^T A \mathbf{u}$ defines a valid inner product on $\mathbb{R}^n$.
+
+### Proof of Part (a): $\langle f, g \rangle = \int_a^b f(x)g(x)\,dx$ on $C[a,b]$
+Let $f, g, s \in C[a,b]$ and $k \in \mathbb{R}$. We check all 4 inner product axioms:
+1. **Symmetry:** $\langle f, g \rangle = \int_a^b f(x)g(x)\,dx = \int_a^b g(x)f(x)\,dx = \langle g, f \rangle$.
+2. **Additivity:** $\langle f + g, s \rangle = \int_a^b [f(x) + g(x)]s(x)\,dx = \int_a^b f(x)s(x)\,dx + \int_a^b g(x)s(x)\,dx = \langle f, s \rangle + \langle g, s \rangle$.
+3. **Homogeneity:** $\langle kf, g \rangle = \int_a^b kf(x)g(x)\,dx = k\int_a^b f(x)g(x)\,dx = k\langle f, g \rangle$.
+4. **Positivity:** Since $f \in C[a,b]$, $f^2 \in C[a,b]$ is continuous and bounded on $[a,b]$ with $0 \le f^2(x) \le M$ ($M = \max_{[a,b]} f^2$). Integrating across $[a,b]$ gives:
+   $$\int_a^b 0\,dx \le \int_a^b f^2(x)\,dx \le \int_a^b M\,dx \implies 0 \le \langle f, f \rangle \le M(b - a)$$
+   Furthermore, since $f^2(x) \ge 0$ is continuous on $[a,b]$, $\int_a^b f^2(x)\,dx = 0 \iff f(x) = 0$ for all $x \in [a,b] \iff f = \mathbf{0}$.
+
+### Proof of Part (b): $\langle \mathbf{u}, \mathbf{v} \rangle = A\mathbf{u} \cdot A\mathbf{v}$ (Invertible $A$)
+Using linearity of matrix multiplication ($A(\mathbf{u}+\mathbf{v}) = A\mathbf{u}+A\mathbf{v}$, $A(k\mathbf{u}) = kA\mathbf{u}$) and Euclidean dot product properties (Theorem 4.1.2):
+1. **Symmetry:** $\langle \mathbf{u}, \mathbf{v} \rangle = A\mathbf{u} \cdot A\mathbf{v} = A\mathbf{v} \cdot A\mathbf{u} = \langle \mathbf{v}, \mathbf{u} \rangle$.
+2. **Additivity:** $\langle \mathbf{u} + \mathbf{v}, \mathbf{w} \rangle = A(\mathbf{u}+\mathbf{v}) \cdot A\mathbf{w} = (A\mathbf{u} + A\mathbf{v}) \cdot A\mathbf{w} = A\mathbf{u}\cdot A\mathbf{w} + A\mathbf{v}\cdot A\mathbf{w} = \langle \mathbf{u}, \mathbf{w} \rangle + \langle \mathbf{v}, \mathbf{w} \rangle$.
+3. **Homogeneity:** $\langle k\mathbf{u}, \mathbf{v} \rangle = A(k\mathbf{u}) \cdot A\mathbf{v} = (kA\mathbf{u}) \cdot A\mathbf{v} = k(A\mathbf{u} \cdot A\mathbf{v}) = k\langle \mathbf{u}, \mathbf{v} \rangle$.
+4. **Positivity (Requires $A$ Invertible!):** $\langle \mathbf{v}, \mathbf{v} \rangle = A\mathbf{v} \cdot A\mathbf{v} = \|A\mathbf{v}\|^2 \ge 0$. Moreover, $\|A\mathbf{v}\|^2 = 0 \iff A\mathbf{v} = \mathbf{0} \iff \mathbf{v} = \mathbf{0}$ (since $A$ is invertible, $\ker(A) = \{\mathbf{0}\}$).
+
+$$\blacksquare$$
+
+---
+
+## Theorem: General Cauchy-Schwarz Inequality
+> **Video Resource & Lecture Reference:**
+> * [Khan Academy - Proof of the Cauchy-Schwarz inequality](https://youtu.be/r2PogGDl8_U?si=_XeQg3GSEh1sH2zv)
+> * Lecture 20 (Sajal Rana, Slides 5–8 & 16)
+
+### Statement
+> For any vectors $\mathbf{u}, \mathbf{v}$ in a real inner product space $V$:
+> $$|\langle \mathbf{u}, \mathbf{v} \rangle| \le \|\mathbf{u}\| \|\mathbf{v}\|$$
+> with equality $|\langle \mathbf{u}, \mathbf{v} \rangle| = \|\mathbf{u}\| \|\mathbf{v}\|$ **if and only if** one vector is a scalar multiple of the other (collinear / linearly dependent).
+
+### Proof 1: Critical-Point Evaluation ($t = \frac{B}{2A}$ — Khan Academy Video #23)
+Assume $\mathbf{x}, \mathbf{y} \in V$ are nonzero (if either is $\mathbf{0}$, $0 \le 0$ holds trivially).
+1. Define $P(t) = \|t\mathbf{y} - \mathbf{x}\|^2 = \langle t\mathbf{y} - \mathbf{x}, t\mathbf{y} - \mathbf{x} \rangle \ge 0$ for all $t \in \mathbb{R}$.
+2. Expand by inner product axioms:
+   $$P(t) = \langle \mathbf{y}, \mathbf{y} \rangle t^2 - 2\langle \mathbf{x}, \mathbf{y} \rangle t + \langle \mathbf{x}, \mathbf{x} \rangle = At^2 - Bt + C \ge 0$$
+   where $A = \|\mathbf{y}\|^2 > 0$ (since $\mathbf{y} \neq \mathbf{0}$), $B = 2\langle \mathbf{x}, \mathbf{y} \rangle$, and $C = \|\mathbf{x}\|^2$.
+3. Evaluate at $t = \frac{B}{2A}$:
+   $$A\left(\frac{B^2}{4A^2}\right) - B\left(\frac{B}{2A}\right) + C = \frac{B^2}{4A} - \frac{2B^2}{4A} + C = -\frac{B^2}{4A} + C \ge 0 \implies C \ge \frac{B^2}{4A}$$
+4. Multiply by $4A > 0$ (preserving inequality direction) and back-substitute:
+   $$4AC \ge B^2 \implies 4\|\mathbf{y}\|^2 \|\mathbf{x}\|^2 \ge 4\langle \mathbf{x}, \mathbf{y} \rangle^2 \implies \|\mathbf{x}\|^2 \|\mathbf{y}\|^2 \ge \langle \mathbf{x}, \mathbf{y} \rangle^2$$
+5. Take principal square roots: $|\langle \mathbf{x}, \mathbf{y} \rangle| \le \|\mathbf{x}\| \|\mathbf{y}\|$.
+
+### Proof 2: Orthogonal Decomposition & Pythagorean Theorem (Lecture 20, Slides 5–8)
+1. If $\mathbf{v} = \mathbf{0}$, both sides equal $0$. Assume $\mathbf{v} \neq \mathbf{0}$ and decompose $\mathbf{u}$ as:
+   $$\mathbf{u} = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{v}\|^2}\mathbf{v} + \mathbf{w}, \qquad \text{where } \mathbf{w} = \mathbf{u} - \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{v}\|^2}\mathbf{v} \perp \mathbf{v}$$
+2. By the Pythagorean Theorem in $V$ ($\langle \mathbf{w}, \mathbf{v} \rangle = 0$):
+   $$\|\mathbf{u}\|^2 = \left\|\frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{v}\|^2}\mathbf{v}\right\|^2 + \|\mathbf{w}\|^2 = \frac{|\langle \mathbf{u}, \mathbf{v} \rangle|^2}{\|\mathbf{v}\|^2} + \|\mathbf{w}\|^2 \ge \frac{|\langle \mathbf{u}, \mathbf{v} \rangle|^2}{\|\mathbf{v}\|^2}$$
+3. Multiply by $\|\mathbf{v}\|^2$ and take square roots: $|\langle \mathbf{u}, \mathbf{v} \rangle| \le \|\mathbf{u}\| \|\mathbf{v}\|$.
+4. **Equality Condition:** Equality holds $\iff \|\mathbf{w}\|^2 = 0 \iff \mathbf{w} = \mathbf{0} \iff \mathbf{u} = \left(\frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{v}\|^2}\right)\mathbf{v}$ (scalar multiple).
+
+### Classic Application on $C[0,1]$ (Lecture 20, Slide 16)
+> **Prove:** $\left(\int_0^1 f(x)\,dx\right)^2 \le \int_0^1 f(x)^2\,dx$ for all $f \in C[0,1]$.
+
+Apply Cauchy-Schwarz $\langle f, g \rangle^2 \le \|f\|^2 \|g\|^2$ on $C[0,1]$ with $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$ and **$g(x) = 1$**:
+$$\langle f, 1 \rangle = \int_0^1 f(x)\,dx, \qquad \|f\|^2 = \int_0^1 f(x)^2\,dx, \qquad \|1\|^2 = \int_0^1 1^2\,dx = 1$$
+$$\implies \left(\int_0^1 f(x)\,dx\right)^2 \le \left(\int_0^1 f(x)^2\,dx\right)(1) = \int_0^1 f(x)^2\,dx \quad \blacksquare$$
+
+---
+
+## Theorem: Strict Equality Condition for the Vector Triangle Inequality
+> **Video Resource:** [Khan Academy - Vector triangle inequality](https://youtu.be/PsNidCBr5II?si=iDyCWrdQcX7mPF0G)
+
+### Statement
+> For nonzero vectors $\mathbf{x}, \mathbf{y}$ in a real inner product space $V$, equality in the Triangle Inequality:
+> $$\|\mathbf{x} + \mathbf{y}\| = \|\mathbf{x}\| + \|\mathbf{y}\|$$
+> holds **if and only if** $\mathbf{x} = c\mathbf{y}$ for some **strictly positive scalar $c > 0$**.
+
+### Proof
+Recall the Triangle Inequality derivation chain:
+$$\|\mathbf{x} + \mathbf{y}\|^2 = \|\mathbf{x}\|^2 + 2\langle \mathbf{x}, \mathbf{y} \rangle + \|\mathbf{y}\|^2 \;\stackrel{(1)}{\le}\; \|\mathbf{x}\|^2 + 2|\langle \mathbf{x}, \mathbf{y} \rangle| + \|\mathbf{y}\|^2 \;\stackrel{(2)}{\le}\; \|\mathbf{x}\|^2 + 2\|\mathbf{x}\|\|\mathbf{y}\| + \|\mathbf{y}\|^2 = (\|\mathbf{x}\| + \|\mathbf{y}\|)^2$$
+Equality $\|\mathbf{x} + \mathbf{y}\| = \|\mathbf{x}\| + \|\mathbf{y}\|$ holds if and only if **both** steps $(1)$ and $(2)$ are equalities simultaneously:
+1. Step $(2)$ is an equality $\iff |\langle \mathbf{x}, \mathbf{y} \rangle| = \|\mathbf{x}\|\|\mathbf{y}\| \iff \mathbf{x} = c\mathbf{y}$ for some $c \neq 0$ (by Cauchy-Schwarz).
+2. Step $(1)$ is an equality $\iff \langle \mathbf{x}, \mathbf{y} \rangle = |\langle \mathbf{x}, \mathbf{y} \rangle| \iff \langle \mathbf{x}, \mathbf{y} \rangle > 0$ (since $\mathbf{x}, \mathbf{y} \neq \mathbf{0}$ and $c \neq 0$).
+Substituting $\mathbf{x} = c\mathbf{y}$ gives $\langle \mathbf{x}, \mathbf{y} \rangle = c\|\mathbf{y}\|^2 > 0 \iff \mathbf{c > 0}$.
+
+$$\blacksquare$$
+
+---
+
+## Theorem: Planar Triangle Construction Validity & Law of Cosines Angle Formula
+> **Video Resource:** [Khan Academy - Defining the angle between vectors](https://youtu.be/5AWob_z74Ks?si=GcuaKrSUrWc4Mp3P)
+
+### Statement
+> Let $\vec{A}, \vec{B} \in \mathbb{R}^n$ be nonzero vectors.
+> * **(a) Triangle Validity:** A Euclidean planar triangle with side lengths $\|\vec{A}\|$, $\|\vec{B}\|$, and $\|\vec{A} - \vec{B}\|$ can always be constructed (no side exceeds the sum of the other two).
+> * **(b) Angle Formula:** Defining $\theta$ as the interior angle opposite side $\|\vec{A} - \vec{B}\|$, we have:
+>   $$\vec{A} \cdot \vec{B} = \|\vec{A}\| \|\vec{B}\| \cos\theta$$
+
+### Proof of Part (a): All Three Triangle Side Bounds Hold
+Using the Vector Triangle Inequality ($\|\mathbf{u} + \mathbf{v}\| \le \|\mathbf{u}\| + \|\mathbf{v}\|$):
+1. $\|\vec{A}\| = \|\vec{B} + (\vec{A} - \vec{B})\| \le \|\vec{B}\| + \|\vec{A} - \vec{B}\|$.
+2. $\|\vec{B}\| = \|\vec{A} + (\vec{B} - \vec{A})\| \le \|\vec{A}\| + \|\vec{B} - \vec{A}\| = \|\vec{A}\| + \|\vec{A} - \vec{B}\|$.
+3. $\|\vec{A} - \vec{B}\| = \|\vec{A} + (-\vec{B})\| \le \|\vec{A}\| + \|-\vec{B}\| = \|\vec{A}\| + \|\vec{B}\|$.
+
+### Proof of Part (b): Law of Cosines Derivation
+By the Law of Cosines on the planar triangle with sides $\|\vec{A}\|$, $\|\vec{B}\|$, and opposite side $\|\vec{A} - \vec{B}\|$:
+$$\|\vec{A} - \vec{B}\|^2 = \|\vec{A}\|^2 + \|\vec{B}\|^2 - 2\|\vec{A}\| \|\vec{B}\| \cos\theta$$
+Expanding the LHS via the dot product:
+$$\|\vec{A} - \vec{B}\|^2 = (\vec{A} - \vec{B}) \cdot (\vec{A} - \vec{B}) = \vec{A}\cdot\vec{A} - 2(\vec{A}\cdot\vec{B}) + \vec{B}\cdot\vec{B} = \|\vec{A}\|^2 - 2(\vec{A}\cdot\vec{B}) + \|\vec{B}\|^2$$
+Equating both expressions, subtracting $\|\vec{A}\|^2 + \|\vec{B}\|^2$ from both sides, and dividing by $-2$ gives:
+$$-2(\vec{A} \cdot \vec{B}) = -2\|\vec{A}\| \|\vec{B}\| \cos\theta \implies \vec{A} \cdot \vec{B} = \|\vec{A}\| \|\vec{B}\| \cos\theta$$
+
+$$\blacksquare$$
+
+---
+
+## Theorem 6.3.3: Orthogonal Set of Nonzero Vectors Is Linearly Independent
+> **Video Resource & Lecture Reference:**
+> * [Khan Academy - Introduction to orthonormal bases](https://youtu.be/7BFx8pt2aTQ?si=uFZMdoeVuACWe5sD)
+> * Lecture 20 (Sajal Rana, Slides 3–4 — Anton & Rorres, Theorem 6.3.3)
+
+### Statement
+> If $S = \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\}$ is an **orthogonal set of nonzero vectors** in a real inner product space $V$ ($\langle \mathbf{v}_i, \mathbf{v}_j \rangle = 0$ for $i \neq j$, and $\mathbf{v}_i \neq \mathbf{0}$), then $S$ is **linearly independent**.
+
+### Proof 1: Direct Inner-Product Proof (Lecture 20, Slide 4)
+1. Suppose a linear combination of $S$ equals the zero vector:
+   $$k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \dots + k_n\mathbf{v}_n = \mathbf{0}$$
+2. Fix any index $i \in \{1, \dots, n\}$ and take the inner product of both sides with $\mathbf{v}_i$:
+   $$\langle k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \dots + k_i\mathbf{v}_i + \dots + k_n\mathbf{v}_n, \; \mathbf{v}_i \rangle = \langle \mathbf{0}, \mathbf{v}_i \rangle = 0$$
+   $$k_1\langle \mathbf{v}_1, \mathbf{v}_i \rangle + k_2\langle \mathbf{v}_2, \mathbf{v}_i \rangle + \dots + k_i\langle \mathbf{v}_i, \mathbf{v}_i \rangle + \dots + k_n\langle \mathbf{v}_n, \mathbf{v}_i \rangle = 0$$
+3. Since $S$ is orthogonal, $\langle \mathbf{v}_j, \mathbf{v}_i \rangle = 0$ for every $j \neq i$, so all cross terms vanish:
+   $$k_i \langle \mathbf{v}_i, \mathbf{v}_i \rangle = 0$$
+4. Because $\mathbf{v}_i \neq \mathbf{0}$, Positivity (Axiom 4) guarantees $\langle \mathbf{v}_i, \mathbf{v}_i \rangle = \|\mathbf{v}_i\|^2 > 0$, forcing $k_i = 0$.
+5. Since $i$ was arbitrary, $k_1 = k_2 = \dots = k_n = 0$. Therefore, $S$ is linearly independent.
+
+### Proof 2: Proof by Contradiction for Orthonormal Sets (Video #125)
+Assume an orthonormal set $B = \{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ is linearly dependent, so some $\mathbf{v}_i = c\mathbf{v}_j$ ($i \neq j, \; c \neq 0$). Taking the dot product with $\mathbf{v}_j$:
+$$0 = \mathbf{v}_i \cdot \mathbf{v}_j = (c\mathbf{v}_j) \cdot \mathbf{v}_j = c(\mathbf{v}_j \cdot \mathbf{v}_j) = c\|\mathbf{v}_j\|^2 = c(1) = c$$
+which contradicts $c \neq 0$. Thus $B$ is linearly independent.
+
+$$\blacksquare$$
+
+---
+
+## Theorem: Coordinates in an Orthonormal Basis
+> **Video Resource & Lecture Reference:**
+> * [Khan Academy - Coordinates with respect to orthonormal bases](https://youtu.be/SWbis2zWIvo?si=o-09WfnAMsozvxoE)
+> * Lecture 19 (Slide 10) & Lecture 20 (Slide 15)
+
+### Statement
+> If $B = \{\mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_k\}$ is an **orthonormal basis** for an inner product space (or subspace) $V$, then any vector $\mathbf{x} \in V$ has the unique representation:
+> $$\mathbf{x} = c_1\mathbf{e}_1 + c_2\mathbf{e}_2 + \dots + c_k\mathbf{e}_k, \qquad \text{where } c_i = \langle \mathbf{x}, \mathbf{e}_i \rangle$$
+
+### Proof
+Since $B$ spans $V$, $\mathbf{x} = c_1\mathbf{e}_1 + \dots + c_i\mathbf{e}_i + \dots + c_k\mathbf{e}_k$ for some scalars $c_1, \dots, c_k$. Taking the inner product of both sides with $\mathbf{e}_i$ and using additivity/homogeneity:
+$$\langle \mathbf{x}, \mathbf{e}_i \rangle = c_1\langle \mathbf{e}_1, \mathbf{e}_i \rangle + \dots + c_i\langle \mathbf{e}_i, \mathbf{e}_i \rangle + \dots + c_k\langle \mathbf{e}_k, \mathbf{e}_i \rangle$$
+Because $B$ is orthonormal, $\langle \mathbf{e}_j, \mathbf{e}_i \rangle = 0$ for $j \neq i$ and $\langle \mathbf{e}_i, \mathbf{e}_i \rangle = \|\mathbf{e}_i\|^2 = 1$:
+$$\langle \mathbf{x}, \mathbf{e}_i \rangle = c_1(0) + \dots + c_i(1) + \dots + c_k(0) = c_i$$
+
+$$\blacksquare$$
+
+---
+
+## Theorem: Projection Decomposition & Gram-Schmidt Orthogonality
+> **Lecture Reference:** Lecture 18 (Sajal Rana, Slides 8–13)
+
+### Statement
+> Let $V$ be a real inner product space and $\{\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_n\}$ be a basis for $V$. Defining:
+> $$\mathbf{v}_1 = \mathbf{u}_1, \qquad \mathbf{v}_2 = \mathbf{u}_2 - \frac{\langle \mathbf{u}_2, \mathbf{v}_1 \rangle}{\|\mathbf{v}_1\|^2}\mathbf{v}_1, \qquad \mathbf{v}_3 = \mathbf{u}_3 - \frac{\langle \mathbf{u}_3, \mathbf{v}_1 \rangle}{\|\mathbf{v}_1\|^2}\mathbf{v}_1 - \frac{\langle \mathbf{u}_3, \mathbf{v}_2 \rangle}{\|\mathbf{v}_2\|^2}\mathbf{v}_2$$
+> produces pairwise orthogonal nonzero vectors ($\langle \mathbf{v}_i, \mathbf{v}_j \rangle = 0$ for $i \neq j$).
+
+### Derivation & Orthogonality Verification
+1. **Deriving $\mathbf{v}_2$:** Write $\mathbf{u}_2 = k\mathbf{v}_1 + \mathbf{v}_2$ where $\mathbf{v}_2 \perp \mathbf{v}_1$. Taking the inner product of $\mathbf{v}_2 = \mathbf{u}_2 - k\mathbf{v}_1$ with $\mathbf{v}_1$:
+   $$0 = \langle \mathbf{v}_2, \mathbf{v}_1 \rangle = \langle \mathbf{u}_2, \mathbf{v}_1 \rangle - k\langle \mathbf{v}_1, \mathbf{v}_1 \rangle \implies k = \frac{\langle \mathbf{u}_2, \mathbf{v}_1 \rangle}{\|\mathbf{v}_1\|^2}$$
+2. **Deriving $\mathbf{v}_3$:** Write $\mathbf{u}_3 = k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \mathbf{v}_3$ where $\mathbf{v}_3$ is orthogonal to both $\mathbf{v}_1$ and $\mathbf{v}_2$.
+   * Taking $\langle \mathbf{v}_3, \mathbf{v}_1 \rangle = 0$ and using $\langle \mathbf{v}_2, \mathbf{v}_1 \rangle = 0$:
+     $$0 = \langle \mathbf{u}_3, \mathbf{v}_1 \rangle - k_1\langle \mathbf{v}_1, \mathbf{v}_1 \rangle - k_2\underbrace{\langle \mathbf{v}_2, \mathbf{v}_1 \rangle}_{0} \implies k_1 = \frac{\langle \mathbf{u}_3, \mathbf{v}_1 \rangle}{\|\mathbf{v}_1\|^2}$$
+   * Taking $\langle \mathbf{v}_3, \mathbf{v}_2 \rangle = 0$ and using $\langle \mathbf{v}_1, \mathbf{v}_2 \rangle = 0$:
+     $$0 = \langle \mathbf{u}_3, \mathbf{v}_2 \rangle - k_1\underbrace{\langle \mathbf{v}_1, \mathbf{v}_2 \rangle}_{0} - k_2\langle \mathbf{v}_2, \mathbf{v}_2 \rangle \implies k_2 = \frac{\langle \mathbf{u}_3, \mathbf{v}_2 \rangle}{\|\mathbf{v}_2\|^2}$$
+   * Why is each $\mathbf{v}_i \neq \mathbf{0}$? Because $\{\mathbf{u}_1, \dots, \mathbf{u}_n\}$ is linearly independent, so $\mathbf{u}_i$ cannot lie in $\text{span}\{\mathbf{u}_1, \dots, \mathbf{u}_{i-1}\} = \text{span}\{\mathbf{v}_1, \dots, \mathbf{v}_{i-1}\}$.
+
+$$\blacksquare$$
+
+---
+
+## Theorem: Determinant of an Orthogonal Matrix ($\det(A) = \pm 1$)
+> **Lecture Reference:** Lecture 21 (Sajal Rana, Slide 5)
+
+### Statement
+> If $A$ is an **orthogonal matrix** ($A^{-1} = A^T$), then $\det(A) = \pm 1$.
+
+### Proof
+Since $A^{-1} = A^T$, taking determinants of both sides and using $\det(A^{-1}) = \frac{1}{\det(A)}$ and $\det(A^T) = \det(A)$:
+$$\det(A^{-1}) = \det(A^T) \implies \frac{1}{\det(A)} = \det(A) \implies [\det(A)]^2 = 1 \implies \det(A) = \pm 1$$
 
 $$\blacksquare$$
