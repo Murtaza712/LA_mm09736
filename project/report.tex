@@ -510,13 +510,15 @@ Let $W = \left\{ \begin{bmatrix} a & -b & t_x \\ b & a & t_y \end{bmatrix} : a, 
     \item \textbf{Zero vector:} Setting $a = b = t_x = t_y = 0$ gives $\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} \in W$, so $W \neq \emptyset$.
     \item \textbf{Closure under addition:} Let $U = \begin{bmatrix} a_1 & -b_1 & t_{x1} \\ b_1 & a_1 & t_{y1} \end{bmatrix} \in W$ and $V = \begin{bmatrix} a_2 & -b_2 & t_{x2} \\ b_2 & a_2 & t_{y2} \end{bmatrix} \in W$ be arbitrary elements. Then
     \[
-    U + V = \begin{bmatrix} (a_1 + a_2) & -(b_1 + b_2) & (t_{x1} + t_{x2}) \\ (b_1 + b_2) & (a_1 + a_2) & (t_{y1} + t_{y2}) \end{bmatrix} \in W,
+    U + V = \begin{bmatrix} (a_1 + a_2) & -(b_1 + b_2) & (t_{x1} + t_{x2}) \\ (b_1 + b_2) & (a_1 + a_2) & (t_{y1} + t_{y2}) \end{bmatrix}
+    = \begin{bmatrix} a' & -b' & t'_x \\ b' & a' & t'_y \end{bmatrix} \in W,
     \]
-    since its $(1,1)$ and $(2,2)$ entries equal $a_1+a_2$, and its $(1,2)$ entry is the negative of its $(2,1)$ entry.
+    where $a' = a_1+a_2$, $b' = b_1+b_2$, $t'_x = t_{x1}+t_{x2}$, and $t'_y = t_{y1}+t_{y2}$ are real numbers, so $U+V$ has the exact form required by $W$.
     \item \textbf{Closure under scalar multiplication:} For any scalar $k \in \mathbb{R}$ and arbitrary $U \in W$,
     \[
-    kU = \begin{bmatrix} ka_1 & -(kb_1) & kt_{x1} \\ kb_1 & ka_1 & kt_{y1} \end{bmatrix} \in W.
+    kU = \begin{bmatrix} ka_1 & -(kb_1) & kt_{x1} \\ kb_1 & ka_1 & kt_{y1} \end{bmatrix} \in W,
     \]
+    matching the form of $W$ with parameters $ka_1, kb_1, kt_{x1}, kt_{y1} \in \mathbb{R}$.
   \end{itemize}
   Hence $W$ is a \textbf{subspace} of $M_{2 \times 3}$.
 
@@ -571,7 +573,7 @@ Let $R = \left\{ \begin{bmatrix} a & -b & 0 \\ b & a & 0 \end{bmatrix} : a^2 + b
 \part \textit{In plain words:} what ``dimension 4'' means for a similarity transformation.
 
 \begin{solution}
-``Dimension 4'' means that any similarity placement of a sprite (rotating, uniformly scaling, and translating without shearing or unequal stretching) is fully determined by exactly \textbf{four independent parameters}—two encoding uniform scale and rotation ($a, b$) and two encoding screen position ($t_x, t_y$)—instead of the six parameters required for a general affine map.
+``Dimension 4'' means that any similarity placement of a sprite (rotating, uniformly scaling, and translating without shearing or unequal stretching) is fully determined by exactly \textbf{four independent parameters}, two encoding uniform scale and rotation ($a, b$) and two encoding screen position ($t_x, t_y$), instead of the six parameters required for a general affine map.
 \end{solution}
 
 \end{parts}
@@ -608,7 +610,12 @@ Let $R = \left\{ \begin{bmatrix} a & -b & 0 \\ b & a & 0 \end{bmatrix} : a^2 + b
   \qquad
   H_{\mathbf{t}}\begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} x + t_x \\ y + t_y \\ 1 \end{bmatrix}.
   \]
-  Because matrix multiplication on $\mathbb{R}^3$ satisfies $H_{\mathbf{t}}(\mathbf{u}+\mathbf{v}) = H_{\mathbf{t}}\mathbf{u} + H_{\mathbf{t}}\mathbf{v}$ and $H_{\mathbf{t}}(c\mathbf{u}) = cH_{\mathbf{t}}\mathbf{u}$ (and fixes $(0,0,0)^T$), it is genuinely linear on $\mathbb{R}^3$.
+  Defining $T(\mathbf{x}) = H_{\mathbf{t}}\mathbf{x}$ on $\mathbb{R}^3$, matrix algebra guarantees linearity for all $\mathbf{u},\mathbf{v} \in \mathbb{R}^3$ and $k \in \mathbb{R}$:
+  \begin{align*}
+  T(\mathbf{u} + \mathbf{v}) &= H_{\mathbf{t}}(\mathbf{u} + \mathbf{v}) = H_{\mathbf{t}}\mathbf{u} + H_{\mathbf{t}}\mathbf{v} = T(\mathbf{u}) + T(\mathbf{v}) \quad (\text{distributive law}), \\
+  T(k\mathbf{u}) &= H_{\mathbf{t}}(k\mathbf{u}) = k(H_{\mathbf{t}}\mathbf{u}) = kT(\mathbf{u}) \quad (\text{scalars pull out}),
+  \end{align*}
+  and $H_{\mathbf{t}}(0,0,0)^T = (0,0,0)^T$, so it is genuinely linear on $\mathbb{R}^3$.
 \end{enumerate}
 \end{solution}
 
@@ -652,9 +659,9 @@ Let $R = \left\{ \begin{bmatrix} a & -b & 0 \\ b & a & 0 \end{bmatrix} : a^2 + b
   = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \end{bmatrix}.
   \]
 
-  \item \textbf{New Kernel:} Row-reducing $A_P R_x(30^\circ)$ ($R_2 \leftarrow \frac{2}{\sqrt{3}} R_2$) gives $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & -\tfrac{1}{\sqrt{3}} \end{bmatrix}$, which has pivots in columns $1$ and $2$ and $z$ free. Setting $(A_P R_x(30^\circ))\mathbf{x} = \mathbf{0}$ yields $x = 0$ and $\frac{\sqrt{3}}{2}y - \frac{1}{2}z = 0 \implies z = \sqrt{3}\,y$. Letting $y = t \in \mathbb{R}$:
+  \item \textbf{New Kernel:} Row-reducing $A_P R_x(30^\circ)$ ($R_2 \leftarrow \frac{2}{\sqrt{3}} R_2$) gives $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & -\tfrac{1}{\sqrt{3}} \end{bmatrix}$, which has pivots in columns $1$ and $2$ ($x, y$ dependent) and column~$3$ free ($z$ free). Setting $(A_P R_x(30^\circ))\mathbf{x} = \mathbf{0}$ yields $x = 0$ and $y - \frac{1}{\sqrt{3}}z = 0 \implies y = \frac{1}{\sqrt{3}}z$. Letting $z = t \in \mathbb{R}$:
   \[
-  \ker(P R_x(30^\circ)) = \operatorname{span}\left\{\begin{bmatrix} 0 \\ 1 \\ \sqrt{3} \end{bmatrix}\right\}.
+  \ker(P R_x(30^\circ)) = \operatorname{span}\left\{\begin{bmatrix} 0 \\ \frac{1}{\sqrt{3}} \\ 1 \end{bmatrix}\right\}.
   \]
 \end{enumerate}
 \end{solution}
@@ -680,7 +687,7 @@ Let $R = \left\{ \begin{bmatrix} a & -b & 0 \\ b & a & 0 \end{bmatrix} : a^2 + b
     \fill (1.5,0.866) circle (2.5pt) node[above left] {\scriptsize $Q$};
     \fill (3.0,1.732) circle (2.5pt) node[above left] {\scriptsize $Q'$};
     \draw (1.2,0) arc (0:30:1.2) node[midway, right] {\scriptsize $30^\circ$};
-    \node at (2.3,-0.8) {\scriptsize D3: Tilted line of sight $(0,1,\sqrt{3})^T$};
+    \node at (2.3,-0.8) {\scriptsize D3: Tilted line of sight $(0,\frac{1}{\sqrt{3}},1)^T$};
   \end{scope}
 \end{tikzpicture}\\[-2pt]
 {\footnotesize\textbf{Figure 2:} Side view of the $yz$-plane showing the lost depth direction (kernel) before and after tilting by $30^\circ$.}
@@ -707,7 +714,7 @@ K R(90^\circ) = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 0 & 
 \part \textit{In plain words:} why a single screen point can never tell you the depth of an object, and how the tilted view of D3 changes what information is lost.
 
 \begin{solution}
-Because the camera's kernel is an entire 1D line, every 3D point $(x,y,z)$ along that line of sight collapses onto the exact same screen pixel $(x,y)$, completely erasing depth $z$. Tilting the model by $30^\circ$ in D3 rotates that lost ray by $30^\circ$ in the $yz$-plane (now along $(0, 1, \sqrt{3})^T$), so points at different pure-$z$ depths separate vertically on screen and depth along the tilted ray is lost instead.
+Because the camera's kernel is an entire 1D line, every 3D point $(x,y,z)$ along that line of sight collapses onto the exact same screen pixel $(x,y)$, completely erasing depth $z$. Tilting the model by $30^\circ$ in D3 rotates that lost ray by $30^\circ$ in the $yz$-plane (now along $(0, \frac{1}{\sqrt{3}}, 1)^T$), so points at different pure-$z$ depths separate vertically on screen and depth along the tilted ray is lost instead.
 \end{solution}
 
 \end{parts}
