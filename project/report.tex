@@ -1,11 +1,16 @@
 \documentclass[a4paper]{exam}
 
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=0.58in, top=0.62in, bottom=0.58in]{geometry}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{titling}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+
+\setlist[enumerate]{itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{itemsep=1pt, topsep=1pt, parsep=0pt}
 
 % Header and footer (matching standard exam template)
 \pagestyle{headandfoot}
@@ -17,19 +22,35 @@
 
 \printanswers
 
+% Compact title block
+\setlength{\droptitle}{-28pt}
+\pretitle{\begin{center}\Large\bfseries}
+\posttitle{\par\end{center}\vspace{-4pt}}
+\preauthor{\begin{center}\normalsize}
+\postauthor{\par\end{center}\vspace{-6pt}}
+\predate{\begin{center}\small}
+\postdate{\par\end{center}\vspace{-8pt}}
+
 \title{Applied Project 5: Game Sprite and Camera}
 \author{Murtaza, Farooq, Taha}
-\date{MATH 205 Linear Algebra\\Habib University\\Fall 2026}
+\date{MATH 205 Linear Algebra $\cdot$ Habib University $\cdot$ Fall 2026}
 
 \qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
 \boxedpoints
 
 % Helper for compact augmented matrices inside solution boxes
 \newenvironment{augmat}[1]{%
-  \setlength{\arraycolsep}{3.5pt}%
+  \setlength{\arraycolsep}{3.2pt}%
   \left[\begin{array}{#1}
 }{%
   \end{array}\right]
+}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt}%
+  \setlength{\belowdisplayskip}{4pt}%
+  \setlength{\abovedisplayshortskip}{2pt}%
+  \setlength{\belowdisplayshortskip}{2pt}%
 }
 
 \begin{document}
@@ -39,9 +60,12 @@
 
 \begin{questions}
 
+% ==============================================================================
+% PART A
+% ==============================================================================
 \titledquestion{Part A: Linear Systems (Module 1)}
 
-\textbf{Setup.} A triangular sprite has vertices $P_1 = (0,0)$, $P_2 = (4,0)$, $P_3 = (0,3)$, which are drawn on screen at $P'_1 = (5,1)$, $P'_2 = (5,9)$, $P'_3 = (-1,1)$ under the unknown affine map $x' = ax + by + t_x$, $y' = cx + dy + t_y$.
+\textbf{Setup.} A triangular sprite has vertices $P_1 = (0,0)$, $P_2 = (4,0)$, $P_3 = (0,3)$, drawn on screen at $P'_1 = (5,1)$, $P'_2 = (5,9)$, $P'_3 = (-1,1)$ under the unknown affine map $x' = ax + by + t_x$, $y' = cx + dy + t_y$.
 
 \renewcommand{\partlabel}{\textbf{A\arabic{partno}.}}
 \begin{parts}
@@ -57,7 +81,7 @@
   P_3(0,3) \mapsto P'_3(-1,1): & \quad 0a + 3b + 1t_x = -1, & 0c + 3d + 1t_y &= 1.
   \end{align*}
 
-  \item Since $(a,b,t_x)$ and $(c,d,t_y)$ do not mix, the equations split into two $3 \times 3$ systems with the exact same coefficient matrix $A$:
+  \item Because $(a,b,t_x)$ and $(c,d,t_y)$ do not mix, the equations split into two $3 \times 3$ systems sharing the same coefficient matrix $A$:
   \[
   \underbrace{\begin{bmatrix} 0 & 0 & 1 \\ 4 & 0 & 1 \\ 0 & 3 & 1 \end{bmatrix}}_{A}
   \begin{bmatrix} a \\ b \\ t_x \end{bmatrix}
@@ -70,14 +94,14 @@
   \underbrace{\begin{bmatrix} 1 \\ 9 \\ 1 \end{bmatrix}}_{\mathbf{b}_y}.
   \]
 
-  \item Forming the doubly-augmented matrix $[A \mid \mathbf{b}_x \mid \mathbf{b}_y]$ and solving both systems in one Gauss--Jordan pass:
-  \begin{align*}
+  \item Solving both simultaneously in one Gauss--Jordan pass on $[A \mid \mathbf{b}_x \mid \mathbf{b}_y]$:
+  \begin{gather*}
   \begin{augmat}{ccc|c|c}
   0 & 0 & 1 & 5 & 1 \\
   4 & 0 & 1 & 5 & 9 \\
   0 & 3 & 1 & -1 & 1
   \end{augmat}
-  &\xrightarrow{\substack{R_1 \leftrightarrow R_2 \\ R_2 \leftrightarrow R_3}}
+  \xrightarrow{\substack{R_1 \leftrightarrow R_2 \\ R_2 \leftrightarrow R_3}}
   \begin{augmat}{ccc|c|c}
   4 & 0 & 1 & 5 & 9 \\
   0 & 3 & 1 & -1 & 1 \\
@@ -89,13 +113,13 @@
   0 & 3 & 0 & -6 & 0 \\
   0 & 0 & 1 & 5 & 1
   \end{augmat} \\
-  &\xrightarrow{\substack{R_1 \leftarrow \frac{1}{4}R_1 \\ R_2 \leftarrow \frac{1}{3}R_2}}
+  \xrightarrow{\substack{R_1 \leftarrow \frac{1}{4}R_1 \\ R_2 \leftarrow \frac{1}{3}R_2}}
   \begin{augmat}{ccc|c|c}
   1 & 0 & 0 & 0 & 2 \\
   0 & 1 & 0 & -2 & 0 \\
   0 & 0 & 1 & 5 & 1
   \end{augmat}.
-  \end{align*}
+  \end{gather*}
 
   \item Every column of $A$ has a pivot ($\operatorname{rank}(A) = 3$), so the system has a \textbf{unique solution}:
   \[
@@ -108,7 +132,7 @@
 
 \begin{solution}
 \begin{enumerate}
-  \item Appending $P_4(4,3) \mapsto P'_4(-1.4, 9.3)$ adds $4a + 3b + 1t_x = -1.4$ and $4c + 3d + 1t_y = 9.3$, giving an eight-equation overdetermined system $A_4 \mathbf{x} = \mathbf{b}_x$ and $A_4 \mathbf{y} = \mathbf{b}_y$ where
+  \item Appending $P_4(4,3) \mapsto P'_4(-1.4, 9.3)$ adds $4a + 3b + 1t_x = -1.4$ and $4c + 3d + 1t_y = 9.3$, giving the 8-equation system $A_4 \mathbf{x} = \mathbf{b}_x$ and $A_4 \mathbf{y} = \mathbf{b}_y$ with
   \[
   A_4 = \begin{bmatrix} 0 & 0 & 1 \\ 4 & 0 & 1 \\ 0 & 3 & 1 \\ 4 & 3 & 1 \end{bmatrix}, \qquad
   \mathbf{b}_x = \begin{bmatrix} 5 \\ 5 \\ -1 \\ -1.4 \end{bmatrix}, \qquad
@@ -163,59 +187,53 @@
   \begin{bmatrix} 32 & 12 & 8 \\ 12 & 18 & 6 \\ 8 & 6 & 4 \end{bmatrix}, \\
   A_4^T \mathbf{b}_x &=
   \begin{bmatrix} 0(5)+4(5)+0(-1)+4(-1.4) \\ 0(5)+0(5)+3(-1)+3(-1.4) \\ 5+5-1-1.4 \end{bmatrix}
-  =
-  \begin{bmatrix} 14.4 \\ -7.2 \\ 7.6 \end{bmatrix}, \\
+  = \begin{bmatrix} 14.4 \\ -7.2 \\ 7.6 \end{bmatrix}, \\
   A_4^T \mathbf{b}_y &=
   \begin{bmatrix} 0(1)+4(9)+0(1)+4(9.3) \\ 0(1)+0(9)+3(1)+3(9.3) \\ 1+9+1+9.3 \end{bmatrix}
-  =
-  \begin{bmatrix} 73.2 \\ 30.9 \\ 20.3 \end{bmatrix}.
+  = \begin{bmatrix} 73.2 \\ 30.9 \\ 20.3 \end{bmatrix}.
   \end{align*}
 
   \item Solving $[A_4^T A_4 \mid A_4^T \mathbf{b}_x \mid A_4^T \mathbf{b}_y]$ by Gauss--Jordan elimination:
-  \begin{align*}
+  \begin{gather*}
   \begin{augmat}{ccc|c|c}
   32 & 12 & 8 & 14.4 & 73.2 \\
   12 & 18 & 6 & -7.2 & 30.9 \\
   8 & 6 & 4 & 7.6 & 20.3
   \end{augmat}
-  &\xrightarrow{\substack{R_1 \leftrightarrow R_3 \\ R_1 \leftarrow \frac{1}{8}R_1}}
+  \xrightarrow{\substack{R_1 \leftrightarrow R_3 \\ R_1 \leftarrow \frac{1}{8}R_1}}
   \begin{augmat}{ccc|c|c}
   1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
   12 & 18 & 6 & -7.2 & 30.9 \\
   32 & 12 & 8 & 14.4 & 73.2
   \end{augmat} \\
-  &\xrightarrow{\substack{R_2 \leftarrow R_2 - 12R_1 \\ R_3 \leftarrow R_3 - 32R_1}}
+  \xrightarrow{\substack{R_2 \leftarrow R_2 - 12R_1 \\ R_3 \leftarrow R_3 - 32R_1}}
   \begin{augmat}{ccc|c|c}
   1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
   0 & 9 & 0 & -18.6 & 0.45 \\
   0 & -12 & -8 & -16 & -8
-  \end{augmat} \\
-  &\xrightarrow{R_2 \leftarrow \frac{1}{9}R_2}
+  \end{augmat}
+  \xrightarrow{R_2 \leftarrow \frac{1}{9}R_2}
   \begin{augmat}{ccc|c|c}
   1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
   0 & 1 & 0 & -\tfrac{31}{15} & 0.05 \\
   0 & -12 & -8 & -16 & -8
   \end{augmat} \\
-  &\xrightarrow{\substack{R_3 \leftarrow R_3 + 12R_2 \\ R_3 \leftarrow -\frac{1}{8}R_3}}
+  \xrightarrow{\substack{R_3 \leftarrow R_3 + 12R_2 \\ R_3 \leftarrow -\frac{1}{8}R_3}}
   \begin{augmat}{ccc|c|c}
   1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
   0 & 1 & 0 & -\tfrac{31}{15} & 0.05 \\
   0 & 0 & 1 & 5.1 & 0.925
-  \end{augmat} \\
-  &\xrightarrow{R_1 \leftarrow R_1 - 0.75R_2 - 0.5R_3}
+  \end{augmat}
+  \xrightarrow{R_1 \leftarrow R_1 - 0.75R_2 - 0.5R_3}
   \begin{augmat}{ccc|c|c}
   1 & 0 & 0 & -0.05 & 2.0375 \\
   0 & 1 & 0 & -\tfrac{31}{15} & 0.05 \\
   0 & 0 & 1 & 5.1 & 0.925
   \end{augmat}.
-  \end{align*}
-  Thus the best-fit parameters are
-  \[
-  (a, b, t_x) = \left(-0.05,\, -\tfrac{31}{15},\, 5.1\right) \approx (-0.05,\, -2.0667,\, 5.1), \qquad
-  (c, d, t_y) = (2.0375,\, 0.05,\, 0.925).
-  \]
+  \end{gather*}
+  Thus $(a, b, t_x) = \left(-0.05,\, -\tfrac{31}{15},\, 5.1\right) \approx (-0.05,\, -2.0667,\, 5.1)$ and $(c, d, t_y) = (2.0375,\, 0.05,\, 0.925)$.
 
-  \item \textbf{Comparison with A1:} The exact 3-point map from A1 sends $P_4(4,3)$ to $(-1,9)$, whereas the measured screen point $(-1.4, 9.3)$ contains sensor noise of $(-0.4, +0.3)$. Least squares slightly adjusts every parameter from $(0,-2,5)$ and $(2,0,1)$ to minimize the sum of squared residuals across all four points rather than fitting three points exactly and leaving the entire error on $P_4$.
+  \item \textbf{Comparison with A1:} The exact A1 map sends $P_4(4,3)$ to $(-1,9)$, whereas the measured point $(-1.4, 9.3)$ contains noise of $(-0.4, +0.3)$. Least squares slightly adjusts every parameter from $(0,-2,5)$ and $(2,0,1)$ to minimize the total squared residual across all four points rather than fitting three points exactly and putting all error on $P_4$.
 \end{enumerate}
 \end{solution}
 
@@ -223,14 +241,14 @@
 
 \begin{solution}
 \begin{enumerate}
-  \item With sprite points $(0,0), (4,0), (8,0)$ all on the line $y=0$, column~2 of the coefficient matrix is zero. Row-reducing $[A_{\text{col}} \mid \mathbf{b}_x \mid \mathbf{b}_y]$:
-  \begin{align*}
+  \item With sprite points $(0,0), (4,0), (8,0)$ all on $y=0$, column~2 of $A_{\text{col}}$ is zero. Row-reducing $[A_{\text{col}} \mid \mathbf{b}_x \mid \mathbf{b}_y]$:
+  \begin{gather*}
   \begin{augmat}{ccc|c|c}
   0 & 0 & 1 & 5 & 1 \\
   4 & 0 & 1 & 5 & 9 \\
   8 & 0 & 1 & 5 & 17
   \end{augmat}
-  &\xrightarrow{R_1 \leftrightarrow R_2}
+  \xrightarrow{R_1 \leftrightarrow R_2}
   \begin{augmat}{ccc|c|c}
   4 & 0 & 1 & 5 & 9 \\
   0 & 0 & 1 & 5 & 1 \\
@@ -242,7 +260,7 @@
   0 & 0 & 1 & 5 & 1 \\
   0 & 0 & -1 & -5 & -1
   \end{augmat} \\
-  &\xrightarrow{\substack{R_3 \leftarrow R_3 + R_2 \\ R_1 \leftarrow R_1 - R_2}}
+  \xrightarrow{\substack{R_3 \leftarrow R_3 + R_2 \\ R_1 \leftarrow R_1 - R_2}}
   \begin{augmat}{ccc|c|c}
   4 & 0 & 0 & 0 & 8 \\
   0 & 0 & 1 & 5 & 1 \\
@@ -254,27 +272,445 @@
   0 & 0 & 1 & 5 & 1 \\
   0 & 0 & 0 & 0 & 0
   \end{augmat}.
-  \end{align*}
+  \end{gather*}
 
-  \item The system is consistent (row~3 reduces to all zeros) with pivots in columns $1$ and $3$ only. Because column~$2$ has no pivot, $b = s$ and $d = t$ ($s,t \in \mathbb{R}$) are \textbf{free variables}, so there is no unique solution (\textbf{infinitely many solutions}).
-
-  \item Writing the solution family in parametric form:
+  \item The system is consistent (row~3 reduces to all zeros) with pivots in columns $1$ and $3$ only. Because column~$2$ has no pivot, $b = s$ and $d = t$ ($s,t \in \mathbb{R}$) are \textbf{free variables}, giving \textbf{infinitely many solutions}:
   \[
   \begin{bmatrix} a \\ b \\ t_x \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 5 \end{bmatrix} + s\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
   \qquad
   \begin{bmatrix} c \\ d \\ t_y \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} + t\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
-  \qquad (s, t \in \mathbb{R}),
+  \quad (s, t \in \mathbb{R}),
+  \qquad\text{or}\quad
+  H = \begin{bmatrix} 0 & s & 5 \\ 2 & t & 1 \\ 0 & 0 & 1 \end{bmatrix}.
   \]
-  or equivalently $H = \begin{bmatrix} 0 & s & 5 \\ 2 & t & 1 \\ 0 & 0 & 1 \end{bmatrix}$ for any $s, t \in \mathbb{R}$.
 \end{enumerate}
 \end{solution}
 
 \part \textit{In plain words:} what the failure in A3 means for an AR app that tries to track a marker whose three tracked points lie in a straight line.
 
 \begin{solution}
-When an AR marker's three tracked points lie in a straight line, the camera can determine the marker's position and scale along that line, but receives zero information about stretching, shearing, or flipping perpendicular to the line (the free parameters $s$ and $t$). Consequently, infinitely many differently distorted sprites produce the exact same three screen dots, so the AR app cannot uniquely lock the marker's 2D orientation or shape.
+When an AR marker's three tracked points lie in a straight line, the camera detects its position and scale along that line, as we can see in figure 2 of the project brief, the depth information is lost and has zero information about any transformation perpendicular to the line (the free parameters $s$ and $t$). Therefore, infinitely many differently distorted sprites match the exact same three screen dots, so the AR app cannot uniquely determine the marker's 2D orientation or shape.
 \end{solution}
 
 \end{parts}
+
+% ==============================================================================
+% PART B
+% ==============================================================================
+\titledquestion{Part B: Matrices and Determinants (Module 2)}
+
+\renewcommand{\partlabel}{\textbf{B\arabic{partno}.}}
+\begin{parts}
+
+\part Write the $3 \times 3$ homogeneous matrix $H$ you found. Compute $\det H$ and check that it equals the factor by which areas change, by comparing the area of the triangle before and after.
+
+\begin{solution}
+\begin{enumerate}
+  \item From A1, substituting $(a,b,t_x) = (0,-2,5)$ and $(c,d,t_y) = (2,0,1)$ into the homogeneous matrix gives
+  \[
+  H = \begin{bmatrix} 0 & -2 & 5 \\ 2 & 0 & 1 \\ 0 & 0 & 1 \end{bmatrix}.
+  \]
+
+  \item Expanding $\det H$ by cofactors along Row~3:
+  \[
+  \det H = 0 - 0 + 1 \cdot \begin{vmatrix} 0 & -2 \\ 2 & 0 \end{vmatrix} = (0)(0) - (-2)(2) = 4.
+  \]
+
+  \item Comparing areas before and after transformation (see Figure~1):
+  \begin{itemize}
+    \item \textbf{Before ($P_1P_2P_3$):} A right triangle with horizontal leg $P_1P_2 = 4$ and vertical leg $P_1P_3 = 3$:
+    \[
+    \text{Area}_{\text{before}} = \frac{1}{2}(4)(3) = 6.
+    \]
+    \item \textbf{After ($P'_1P'_2P'_3$):} Side $\overrightarrow{P'_1P'_2} = (0,8)$ (vertical, length $8$) and side $\overrightarrow{P'_1P'_3} = (-6,0)$ (horizontal, length $6$) meet at a right angle at $P'_1(5,1)$:
+    \[
+    \text{Area}_{\text{after}} = \frac{1}{2}(6)(8) = 24.
+    \]
+    \item \textbf{Ratio:} $\dfrac{\text{Area}_{\text{after}}}{\text{Area}_{\text{before}}} = \dfrac{24}{6} = 4 = |\det H|$, confirming that $\det H$ gives the exact area scaling factor.
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\part Find $H^{-1}$. Use it to convert a mouse click at screen point $(3, 3)$ back to sprite coordinates.
+
+\begin{solution}
+\begin{enumerate}
+  \item Since $\det H = 4 \neq 0$, $H$ is invertible. Row-reducing $[H \mid I_3]$ via Gauss--Jordan:
+  \begin{gather*}
+  \begin{augmat}{ccc|ccc}
+  0 & -2 & 5 & 1 & 0 & 0 \\
+  2 & 0 & 1 & 0 & 1 & 0 \\
+  0 & 0 & 1 & 0 & 0 & 1
+  \end{augmat}
+  \xrightarrow{R_1 \leftrightarrow R_2}
+  \begin{augmat}{ccc|ccc}
+  2 & 0 & 1 & 0 & 1 & 0 \\
+  0 & -2 & 5 & 1 & 0 & 0 \\
+  0 & 0 & 1 & 0 & 0 & 1
+  \end{augmat} \\
+  \xrightarrow{\substack{R_1 \leftarrow R_1 - R_3 \\ R_2 \leftarrow R_2 - 5R_3}}
+  \begin{augmat}{ccc|ccc}
+  2 & 0 & 0 & 0 & 1 & -1 \\
+  0 & -2 & 0 & 1 & 0 & -5 \\
+  0 & 0 & 1 & 0 & 0 & 1
+  \end{augmat}
+  \xrightarrow{\substack{R_1 \leftarrow \frac{1}{2}R_1 \\ R_2 \leftarrow -\frac{1}{2}R_2}}
+  \begin{augmat}{ccc|ccc}
+  1 & 0 & 0 & 0 & \tfrac{1}{2} & -\tfrac{1}{2} \\
+  0 & 1 & 0 & -\tfrac{1}{2} & 0 & \tfrac{5}{2} \\
+  0 & 0 & 1 & 0 & 0 & 1
+  \end{augmat}.
+  \end{gather*}
+  Hence
+  \[
+  H^{-1} = \begin{bmatrix} 0 & \tfrac{1}{2} & -\tfrac{1}{2} \\ -\tfrac{1}{2} & 0 & \tfrac{5}{2} \\ 0 & 0 & 1 \end{bmatrix}.
+  \]
+  (Once $H^{-1}$ is computed, we can \textit{reuse} it directly for any screen click without solving a system again.)
+
+  \item Applying $H^{-1}$ to the homogeneous screen click $(3, 3, 1)^T$:
+  \[
+  \begin{bmatrix} x \\ y \\ 1 \end{bmatrix}
+  = H^{-1} \begin{bmatrix} 3 \\ 3 \\ 1 \end{bmatrix}
+  = \begin{bmatrix} 0(3) + \tfrac{1}{2}(3) - \tfrac{1}{2}(1) \\ -\tfrac{1}{2}(3) + 0(3) + \tfrac{5}{2}(1) \\ 1 \end{bmatrix}
+  = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}.
+  \]
+  Thus the screen click $(3,3)$ maps back to sprite point \textbf{$(1, 1)$}. (Check: $H(1,1,1)^T = (-2+5,\, 2+1,\, 1)^T = (3,3,1)^T$.)
+\end{enumerate}
+\end{solution}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  % Left: Sprite space
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-0.8,0) -- (5.2,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.8) -- (0,4.2) node[above] {\scriptsize $y$};
+    \fill[black!10] (0,0) -- (4,0) -- (0,3) -- cycle;
+    \draw[thick] (0,0) -- (4,0) -- (0,3) -- cycle;
+    \fill (0,0) circle (3.5pt) node[below left] {\scriptsize $P_1(0,0)$};
+    \fill (4,0) circle (3.5pt) node[below] {\scriptsize $P_2(4,0)$};
+    \fill (0,3) circle (3.5pt) node[left] {\scriptsize $P_3(0,3)$};
+    \fill (1,1) circle (4pt) node[right] {\scriptsize $(1,1)$};
+    \node at (2.2,-2.1) {\scriptsize Sprite space (Area $= 6$)};
+  \end{scope}
+
+  % Arrows between spaces
+  \draw[->, thick] (6.4,2.3) -- (9.2,2.3) node[midway, above] {\scriptsize $H$};
+  \draw[->, thick, dashed] (9.2,1.2) -- (6.4,1.2) node[midway, below] {\scriptsize $H^{-1}$};
+
+  % Right: Screen space (scaled by 0.55 inside scope, shifted right for breathing room)
+  \begin{scope}[shift={(13.2,-0.3)}, scale=0.55]
+    \draw[->] (-3.2,0) -- (7.8,0) node[right] {\scriptsize $x'$};
+    \draw[->] (0,-0.8) -- (0,10.5) node[above] {\scriptsize $y'$};
+    \fill[black!10] (5,1) -- (5,9) -- (-1,1) -- cycle;
+    \draw[thick] (5,1) -- (5,9) -- (-1,1) -- cycle;
+    \fill (5,1) circle (5pt) node[right] {\scriptsize $P'_1(5,1)$};
+    \fill (5,9) circle (5pt) node[right] {\scriptsize $P'_2(5,9)$};
+    \fill (-1,1) circle (5pt) node[above left] {\scriptsize $P'_3(-1,1)$};
+    \fill (3,3) circle (5.5pt) node[below] {\scriptsize $(3,3)$};
+    \node at (2.5,-3.3) {\scriptsize Screen space (Area $= 24$)};
+  \end{scope}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\textbf{Figure 1:} Mapping the sprite to screen space via $H$ ($\det H = 4$, area $6 \to 24$) and inverting click $(3,3) \mapsto (1,1)$ via $H^{-1}$.}
+\end{center}
+
+\part Build ``rotate $30^\circ$, then scale $x$ by $2$ and $y$ by $1$, then mirror in the $x$-axis'' as a product of $2 \times 2$ matrices. Show that reversing the order of rotate and scale gives a different matrix, and that the mirror makes the determinant negative. Check your rotation with extra fact (1).
+
+\begin{solution}
+\begin{enumerate}
+  \item The three individual $2 \times 2$ standard matrices are:
+  \[
+  R(30^\circ) = \begin{bmatrix} \cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ \end{bmatrix} = \begin{bmatrix} \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \\ \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix}, \qquad
+  S = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}, \qquad
+  F_x = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}.
+  \]
+
+  \item Applying $R(30^\circ)$ first, then $S$, then $F_x$ to a column vector $\mathbf{v}$ corresponds to right-to-left multiplication $M = F_x S R(30^\circ)$:
+  \begin{align*}
+  S R(30^\circ) &= \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \\ \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \sqrt{3} & -1 \\ \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix}, \\
+  M &= F_x(S R(30^\circ)) = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} \sqrt{3} & -1 \\ \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \sqrt{3} & -1 \\ -\tfrac{1}{2} & -\tfrac{\sqrt{3}}{2} \end{bmatrix}.
+  \end{align*}
+
+  \item \textbf{Reversing rotate and scale:} Scaling first then rotating gives
+  \[
+  R(30^\circ) S = \begin{bmatrix} \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \\ \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix} \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} \sqrt{3} & -\tfrac{1}{2} \\ 1 & \tfrac{\sqrt{3}}{2} \end{bmatrix} \neq S R(30^\circ),
+  \]
+  so the order of rotation and non-uniform scaling does not commute.
+
+  \item \textbf{Negative determinant from mirror:} Before mirroring, computing directly from $S R(30^\circ)$ gives
+  \[
+  \det(S R(30^\circ)) = (\sqrt{3})\left(\tfrac{\sqrt{3}}{2}\right) - (-1)\left(\tfrac{1}{2}\right) = \tfrac{3}{2} + \tfrac{1}{2} = +2 > 0.
+  \]
+  Multiplying by $F_x$ ($\det F_x = -1$) flips the sign, which is also confirmed directly from $M$:
+  \[
+  \det M = (\sqrt{3})\left(-\tfrac{\sqrt{3}}{2}\right) - (-1)\left(-\tfrac{1}{2}\right) = -\tfrac{3}{2} - \tfrac{1}{2} = -2 = \det(F_x)\det(S R(30^\circ)) < 0.
+  \]
+
+  \item \textbf{Check with Extra Fact (1):}
+  \[
+  R(30^\circ)^T R(30^\circ) =
+  \begin{bmatrix} \tfrac{\sqrt{3}}{2} & \tfrac{1}{2} \\ -\tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix}
+  \begin{bmatrix} \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \\ \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix}
+  = \begin{bmatrix} \tfrac{3}{4} + \tfrac{1}{4} & -\tfrac{\sqrt{3}}{4} + \tfrac{\sqrt{3}}{4} \\ -\tfrac{\sqrt{3}}{4} + \tfrac{\sqrt{3}}{4} & \tfrac{1}{4} + \tfrac{3}{4} \end{bmatrix}
+  = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I_2.
+  \]
+\end{enumerate}
+\end{solution}
+
+\part \textit{In plain words:} what a negative determinant and a determinant of zero each mean for how a sprite appears on screen.
+
+\begin{solution}
+A \textbf{negative determinant} ($\det = -2$) means the sprite is mirror-flipped (its handedness reverses while its area still scales by $|\det| = 2$). A \textbf{determinant of zero} means the sprite has collapsed flat onto a single line or point with zero area on screen, destroying the depth information (as we can see in figure 2 of the project brief) so mouse clicks can no longer be mapped back to sprite coordinates.
+\end{solution}
+
+\end{parts}
+
+% ==============================================================================
+% PART C
+% ==============================================================================
+\titledquestion{Part C: Subspaces, Span, Independence, and Bases (Modules 3 and 4)}
+
+\renewcommand{\partlabel}{\textbf{C\arabic{partno}.}}
+\begin{parts}
+
+\part The $2 \times 3$ matrices $\begin{bmatrix} a & b & t_x \\ c & d & t_y \end{bmatrix}$ form a vector space. Give a basis (the six elementary matrices) and show that the six unknowns of A1 are the coordinates of your answer relative to this basis.
+
+\begin{solution}
+\begin{enumerate}
+  \item Let $\mathcal{B} = \{E_{11}, E_{12}, E_{13}, E_{21}, E_{22}, E_{23}\}$ be the six elementary $2 \times 3$ matrices:
+  \begin{gather*}
+  E_{11} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix},\quad
+  E_{12} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix},\quad
+  E_{13} = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}, \\
+  E_{21} = \begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \end{bmatrix},\quad
+  E_{22} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix},\quad
+  E_{23} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}.
+  \end{gather*}
+  Every matrix $M \in M_{2\times 3}$ expands uniquely as
+  \[
+  \begin{bmatrix} a & b & t_x \\ c & d & t_y \end{bmatrix} = a E_{11} + b E_{12} + t_x E_{13} + c E_{21} + d E_{22} + t_y E_{23},
+  \]
+  so $\mathcal{B}$ spans $M_{2\times 3}$. Setting this combination equal to the zero matrix forces $a = b = t_x = c = d = t_y = 0$, proving linear independence. Thus $\mathcal{B}$ is a basis for $M_{2\times 3}$ ($\dim = 6$).
+
+  \item For the A1 matrix $M_{\text{A1}} = \begin{bmatrix} 0 & -2 & 5 \\ 2 & 0 & 1 \end{bmatrix}$, we have
+  $M_{\text{A1}} = 0E_{11} - 2E_{12} + 5E_{13} + 2E_{21} + 0E_{22} + 1E_{23}$,
+  so its coordinate vector relative to $\mathcal{B}$ is literally the six unknowns from A1:
+  \[
+  [M_{\text{A1}}]_{\mathcal{B}} = (0,\, -2,\, 5,\, 2,\, 0,\, 1)^T.
+  \]
+\end{enumerate}
+\end{solution}
+
+\part Show that matrices of the form $\begin{bmatrix} a & -b & t_x \\ b & a & t_y \end{bmatrix}$ (rotation, uniform scaling and translation) form a subspace. Find a basis and its dimension. Does your answer to A1 lie in it?
+
+\begin{solution}
+Let $W = \left\{ \begin{bmatrix} a & -b & t_x \\ b & a & t_y \end{bmatrix} : a, b, t_x, t_y \in \mathbb{R} \right\} \subseteq M_{2\times 3}$.
+\begin{enumerate}
+  \item \textbf{Subspace Test on General Elements:}
+  \begin{itemize}
+    \item \textbf{Zero vector:} Setting $a = b = t_x = t_y = 0$ gives $\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} \in W$, so $W \neq \emptyset$.
+    \item \textbf{Closure under addition:} Let $U = \begin{bmatrix} a_1 & -b_1 & t_{x1} \\ b_1 & a_1 & t_{y1} \end{bmatrix} \in W$ and $V = \begin{bmatrix} a_2 & -b_2 & t_{x2} \\ b_2 & a_2 & t_{y2} \end{bmatrix} \in W$ be arbitrary elements. Then
+    \[
+    U + V = \begin{bmatrix} (a_1 + a_2) & -(b_1 + b_2) & (t_{x1} + t_{x2}) \\ (b_1 + b_2) & (a_1 + a_2) & (t_{y1} + t_{y2}) \end{bmatrix} \in W,
+    \]
+    since its $(1,1)$ and $(2,2)$ entries equal $a_1+a_2$, and its $(1,2)$ entry is the negative of its $(2,1)$ entry.
+    \item \textbf{Closure under scalar multiplication:} For any scalar $k \in \mathbb{R}$ and arbitrary $U \in W$,
+    \[
+    kU = \begin{bmatrix} ka_1 & -(kb_1) & kt_{x1} \\ kb_1 & ka_1 & kt_{y1} \end{bmatrix} \in W.
+    \]
+  \end{itemize}
+  Hence $W$ is a \textbf{subspace} of $M_{2 \times 3}$.
+
+  \item \textbf{Basis and Dimension:} Decomposing an arbitrary matrix in $W$:
+  \[
+  \begin{bmatrix} a & -b & t_x \\ b & a & t_y \end{bmatrix}
+  = a \underbrace{\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}}_{B_1}
+  + b \underbrace{\begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \end{bmatrix}}_{B_2}
+  + t_x \underbrace{\begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}}_{B_3}
+  + t_y \underbrace{\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}}_{B_4}.
+  \]
+  \begin{itemize}
+    \item \textbf{Spanning:} By the expansion above, every $U \in W$ is a linear combination of $B_1, B_2, B_3, B_4$.
+    \item \textbf{Linear independence:} Setting $aB_1 + bB_2 + t_x B_3 + t_y B_4 = \mathbf{0}$ yields $\begin{bmatrix} a & -b & t_x \\ b & a & t_y \end{bmatrix} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, forcing $a = b = t_x = t_y = 0$.
+  \end{itemize}
+  Therefore $\{B_1, B_2, B_3, B_4\}$ is a basis for $W$, and $\mathbf{\dim(W) = 4}$.
+
+  \item \textbf{Does A1 lie in $W$?} \textbf{Yes.} For $M_{\text{A1}} = \begin{bmatrix} 0 & -2 & 5 \\ 2 & 0 & 1 \end{bmatrix}$, choosing $a = 0, b = 2, t_x = 5, t_y = 1$ matches $\begin{bmatrix} a & -b & t_x \\ b & a & t_y \end{bmatrix}$ exactly ($M_{\text{A1}} = 0B_1 + 2B_2 + 5B_3 + 1B_4 \in W$).
+\end{enumerate}
+\end{solution}
+
+\part Show that pure rotations ($a^2 + b^2 = 1$) do \textit{not} form a subspace.
+
+\begin{solution}
+Let $R = \left\{ \begin{bmatrix} a & -b & 0 \\ b & a & 0 \end{bmatrix} : a^2 + b^2 = 1 \right\}$. It fails all three subspace axioms:
+\begin{itemize}
+  \item \textbf{Zero Vector Axiom fails:} The zero matrix has $a = 0, b = 0$, so $a^2 + b^2 = 0 \neq 1$; thus $\mathbf{0} \notin R$.
+  \item \textbf{Closure under Scalar Multiplication fails:} Take the identity rotation $I = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix} \in R$ ($1^2 + 0^2 = 1$) and $k = 2$. Then $2I = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \end{bmatrix}$ has $2^2 + 0^2 = 4 \neq 1$, so $2I \notin R$.
+  \item \textbf{Closure under Addition fails:} Similarly, $I + I = 2I \notin R$ because $2^2 + 0^2 = 4 \neq 1$.
+\end{itemize}
+\end{solution}
+
+\part Show that the homogeneous vectors $(0,0,1)^T, (4,0,1)^T, (0,3,1)^T$ are linearly independent, and relate the failure in A3 to the linear dependence of $(0,0,1)^T, (4,0,1)^T, (8,0,1)^T$.
+
+\begin{solution}
+\begin{enumerate}
+  \item Let $\mathbf{v}_1 = (0,0,1)^T$, $\mathbf{v}_2 = (4,0,1)^T$, $\mathbf{v}_3 = (0,3,1)^T$. Form the matrix $V = [\mathbf{v}_1 \;\; \mathbf{v}_2 \;\; \mathbf{v}_3]$ and compute its determinant (expanding along column~1):
+  \[
+  \det \begin{bmatrix} 0 & 4 & 0 \\ 0 & 0 & 3 \\ 1 & 1 & 1 \end{bmatrix}
+  = 1 \cdot \begin{vmatrix} 4 & 0 \\ 0 & 3 \end{vmatrix} = 12 \neq 0.
+  \]
+  Because $\det V \neq 0$, the homogeneous equation $c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + c_3\mathbf{v}_3 = \mathbf{0}$ has only the trivial solution $c_1 = c_2 = c_3 = 0$, so the three vectors are \textbf{linearly independent}.
+
+  \item For the collinear points in A3, let $\mathbf{w}_1 = (0,0,1)^T$, $\mathbf{w}_2 = (4,0,1)^T$, $\mathbf{w}_3 = (8,0,1)^T$. Observe that
+  \[
+  \mathbf{w}_3 = 2\mathbf{w}_2 - \mathbf{w}_1 \quad\Longleftrightarrow\quad 1\mathbf{w}_1 - 2\mathbf{w}_2 + 1\mathbf{w}_3 = \mathbf{0},
+  \]
+  a nontrivial linear combination equal to $\mathbf{0}$, so $\{\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3\}$ is \textbf{linearly dependent}. Because $\mathbf{w}_1^T, \mathbf{w}_2^T, \mathbf{w}_3^T$ are precisely the three rows of the A3 coefficient matrix $A_{\text{col}}$, row dependence guarantees $\operatorname{rank}(A_{\text{col}}) = 2 < 3$, leaving column~2 without a pivot and forcing an infinite parametric solution family.
+\end{enumerate}
+\end{solution}
+
+\part \textit{In plain words:} what ``dimension 4'' means for a similarity transformation.
+
+\begin{solution}
+``Dimension 4'' means that any similarity placement of a sprite (rotating, uniformly scaling, and translating without shearing or unequal stretching) is fully determined by exactly \textbf{four independent parameters}—two encoding uniform scale and rotation ($a, b$) and two encoding screen position ($t_x, t_y$)—instead of the six parameters required for a general affine map.
+\end{solution}
+
+\end{parts}
+
+% ==============================================================================
+% PART D
+% ==============================================================================
+\titledquestion{Part D: Linear Transformations (Module 5)}
+
+\renewcommand{\partlabel}{\textbf{D\arabic{partno}.}}
+\begin{parts}
+
+\part Find the standard matrices of rotation, uniform scaling, reflection in the $x$-axis and shear $(x,y) \mapsto (x+ky, y)$ from $T(\mathbf{e}_1), T(\mathbf{e}_2)$. Explain why translation is not linear on $\mathbb{R}^2$ but becomes linear (a matrix) in homogeneous coordinates.
+
+\begin{solution}
+\begin{enumerate}
+  \item Every linear map $T: \mathbb{R}^2 \to \mathbb{R}^2$ has standard matrix $A_T = [T(\mathbf{e}_1) \;\; T(\mathbf{e}_2)]$, where $\mathbf{e}_1 = (1,0)^T$ and $\mathbf{e}_2 = (0,1)^T$:
+  \begin{itemize}
+    \item \textbf{Rotation:} $T(\mathbf{e}_1) = (\cos\theta,\sin\theta)^T$, $T(\mathbf{e}_2) = (-\sin\theta,\cos\theta)^T \implies R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$.
+    \item \textbf{Uniform scaling ($k$):} $T(\mathbf{e}_1) = (k, 0)^T$, $T(\mathbf{e}_2) = (0, k)^T \implies S_k = \begin{bmatrix} k & 0 \\ 0 & k \end{bmatrix}$.
+    \item \textbf{Reflection ($x$-axis):} $T(\mathbf{e}_1) = (1, 0)^T$, $T(\mathbf{e}_2) = (0, -1)^T \implies F_x = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$.
+    \item \textbf{Shear $(x,y)\mapsto(x+ky, y)$:} $T(\mathbf{e}_1) = (1, 0)^T$, $T(\mathbf{e}_2) = (k, 1)^T \implies K = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$.
+  \end{itemize}
+
+  \item \textbf{Why translation fails linearity on $\mathbb{R}^2$:} Let $T(x, y) = (x + t_x, y + t_y)$ with $(t_x, t_y) \neq (0,0)$, e.g.\ $T(x, y) = (x+5, y+1)$ from A1. A linear map must satisfy $T(\mathbf{0}) = \mathbf{0}$, yet $T(0,0) = (5,1) \neq (0,0)$. With explicit numbers:
+  \[
+  T(2\cdot(1,0)) = T(2,0) = (7, 1), \qquad \text{whereas} \qquad 2T(1,0) = 2(6, 1) = (12, 2) \neq (7,1),
+  \]
+  violating homogeneity $T(c\mathbf{u}) = cT(\mathbf{u})$.
+
+  \item \textbf{Why it becomes linear in homogeneous coordinates:} Embedding $\mathbb{R}^2$ into the plane $z=1$ of $\mathbb{R}^3$ turns translation into a 3D shear represented by the $3 \times 3$ matrix
+  \[
+  H_{\mathbf{t}} = \begin{bmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y \\ 0 & 0 & 1 \end{bmatrix},
+  \qquad
+  H_{\mathbf{t}}\begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} x + t_x \\ y + t_y \\ 1 \end{bmatrix}.
+  \]
+  Because matrix multiplication on $\mathbb{R}^3$ satisfies $H_{\mathbf{t}}(\mathbf{u}+\mathbf{v}) = H_{\mathbf{t}}\mathbf{u} + H_{\mathbf{t}}\mathbf{v}$ and $H_{\mathbf{t}}(c\mathbf{u}) = cH_{\mathbf{t}}\mathbf{u}$ (and fixes $(0,0,0)^T$), it is genuinely linear on $\mathbb{R}^3$.
+\end{enumerate}
+\end{solution}
+
+\part The 3D camera drops depth: $P(x,y,z) = (x,y)$. Show it is linear, find its standard matrix, its kernel (the line of sight) and its range, and decide one-to-one and onto.
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{Proof of Linearity:} For arbitrary $\mathbf{u} = (x_1, y_1, z_1)^T$, $\mathbf{v} = (x_2, y_2, z_2)^T \in \mathbb{R}^3$ and $c \in \mathbb{R}$:
+  \begin{align*}
+  P(\mathbf{u} + \mathbf{v}) &= P(x_1+x_2,\; y_1+y_2,\; z_1+z_2) = (x_1+x_2,\; y_1+y_2) = P(\mathbf{u}) + P(\mathbf{v}), \\
+  P(c\mathbf{u}) &= P(cx_1, cy_1, cz_1) = (cx_1, cy_1) = cP(\mathbf{u}).
+  \end{align*}
+
+  \item \textbf{Standard Matrix:} Evaluating on the standard basis of $\mathbb{R}^3$ gives $P(\mathbf{e}_1) = (1,0)^T$, $P(\mathbf{e}_2) = (0,1)^T$, $P(\mathbf{e}_3) = (0,0)^T$, so
+  \[
+  A_P = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}.
+  \]
+
+  \item \textbf{Kernel, Range, One-to-One, and Onto (from pivots):} $A_P$ is already in RREF with \textbf{2 pivots} (columns $1$ and $2$); column $3$ is free.
+  \begin{itemize}
+    \item \textbf{Kernel (Line of Sight):} $A_P \mathbf{x} = \mathbf{0} \implies x = 0,\; y = 0,\; z \in \mathbb{R}$ free, so
+    \[
+    \ker(P) = \left\{ \begin{bmatrix} 0 \\ 0 \\ z \end{bmatrix} : z \in \mathbb{R} \right\} = \operatorname{span}\left\{\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}\right\} \quad (\text{the } z\text{-axis}).
+    \]
+    \item \textbf{Range:} Since both rows contain a pivot (the pivot columns $(1,0)^T$ and $(0,1)^T$ span $\mathbb{R}^2$), $\operatorname{range}(P) = \mathbb{R}^2$.
+    \item \textbf{One-to-one?} \textbf{No}, because $\ker(P) \neq \{\mathbf{0}\}$ (column 3 has no pivot).
+    \item \textbf{Onto?} \textbf{Yes}, because $\operatorname{range}(P) = \mathbb{R}^2$ (every row has a pivot).
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\part Tilt the model by $30^\circ$ about the $x$-axis before projecting: use $R_x(30^\circ) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos 30^\circ & -\sin 30^\circ \\ 0 & \sin 30^\circ & \cos 30^\circ \end{bmatrix}$. Find the standard matrix of the composition $P R_x(30^\circ)$ and its new kernel.
+
+\begin{solution}
+\begin{enumerate}
+  \item Multiplying $A_P$ and $R_x(30^\circ)$ gives the standard matrix of $P R_x(30^\circ)$:
+  \[
+  A_P R_x(30^\circ) =
+  \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}
+  \begin{bmatrix} 1 & 0 & 0 \\ 0 & \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \\ 0 & \tfrac{1}{2} & \tfrac{\sqrt{3}}{2} \end{bmatrix}
+  = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \tfrac{\sqrt{3}}{2} & -\tfrac{1}{2} \end{bmatrix}.
+  \]
+
+  \item \textbf{New Kernel:} Row-reducing $A_P R_x(30^\circ)$ ($R_2 \leftarrow \frac{2}{\sqrt{3}} R_2$) gives $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & -\tfrac{1}{\sqrt{3}} \end{bmatrix}$, which has pivots in columns $1$ and $2$ and $z$ free. Setting $(A_P R_x(30^\circ))\mathbf{x} = \mathbf{0}$ yields $x = 0$ and $\frac{\sqrt{3}}{2}y - \frac{1}{2}z = 0 \implies z = \sqrt{3}\,y$. Letting $y = t \in \mathbb{R}$:
+  \[
+  \ker(P R_x(30^\circ)) = \operatorname{span}\left\{\begin{bmatrix} 0 \\ 1 \\ \sqrt{3} \end{bmatrix}\right\}.
+  \]
+\end{enumerate}
+\end{solution}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  % Left: D2 straight-on
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-0.4,0) -- (4.2,0) node[right] {\scriptsize $z$};
+    \draw[->] (0,-0.4) -- (0,2.7) node[above] {\scriptsize $y$};
+    \draw[dashed, thick] (0,1.65) -- (3.8,1.65);
+    \fill (0,1.65) circle (2.5pt) node[left] {\scriptsize $(0,y)$};
+    \fill (1.4,1.65) circle (2.5pt) node[above] {\scriptsize $Q$};
+    \fill (2.9,1.65) circle (2.5pt) node[above] {\scriptsize $Q'$};
+    \node at (2.1,0.75) {\scriptsize $\ker(P)=\operatorname{span}\{(0,0,1)^T\}$};
+    \node at (2.0,-0.8) {\scriptsize D2: Straight-on camera};
+  \end{scope}
+  % Right: D3 tilted 30 deg
+  \begin{scope}[shift={(7.5,0)}]
+    \draw[->] (-0.4,0) -- (4.2,0) node[right] {\scriptsize $z$};
+    \draw[->] (0,-0.4) -- (0,2.7) node[above] {\scriptsize $y$};
+    \draw[dashed, thick] (0,0) -- (3.6,2.08);
+    \fill (1.5,0.866) circle (2.5pt) node[above left] {\scriptsize $Q$};
+    \fill (3.0,1.732) circle (2.5pt) node[above left] {\scriptsize $Q'$};
+    \draw (1.2,0) arc (0:30:1.2) node[midway, right] {\scriptsize $30^\circ$};
+    \node at (2.3,-0.8) {\scriptsize D3: Tilted line of sight $(0,1,\sqrt{3})^T$};
+  \end{scope}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\textbf{Figure 2:} Side view of the $yz$-plane showing the lost depth direction (kernel) before and after tilting by $30^\circ$.}
+\end{center}
+
+\part Show with the matrices of D1 that applying a rotation then a shear differs from a shear then a rotation.
+
+\begin{solution}
+Using $R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ and $K = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$ from D1:
+\begin{align*}
+K R(\theta) &= \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix} \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
+= \begin{bmatrix} \cos\theta + k\sin\theta & -\sin\theta + k\cos\theta \\ \sin\theta & \cos\theta \end{bmatrix}, \\
+R(\theta) K &= \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix} \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}
+= \begin{bmatrix} \cos\theta & k\cos\theta - \sin\theta \\ \sin\theta & k\sin\theta + \cos\theta \end{bmatrix}.
+\end{align*}
+Whenever $k \neq 0$ and $\sin\theta \neq 0$, $K R(\theta) \neq R(\theta) K$. Numerically, for $\theta = 90^\circ$ and $k = 1$:
+\[
+K R(90^\circ) = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} = \begin{bmatrix} 1 & -1 \\ 1 & 0 \end{bmatrix}
+\;\neq\;
+\begin{bmatrix} 0 & -1 \\ 1 & 1 \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} = R(90^\circ) K.
+\]
+\end{solution}
+
+\part \textit{In plain words:} why a single screen point can never tell you the depth of an object, and how the tilted view of D3 changes what information is lost.
+
+\begin{solution}
+Because the camera's kernel is an entire 1D line, every 3D point $(x,y,z)$ along that line of sight collapses onto the exact same screen pixel $(x,y)$, completely erasing depth $z$. Tilting the model by $30^\circ$ in D3 rotates that lost ray by $30^\circ$ in the $yz$-plane (now along $(0, 1, \sqrt{3})^T$), so points at different pure-$z$ depths separate vertically on screen and depth along the tilted ray is lost instead.
+\end{solution}
+
+\end{parts}
+
 \end{questions}
 \end{document}
