@@ -1,0 +1,50 @@
+[
+    {
+        "name": "2.1 A1: 6 Equations Split into Two 3\u00d73 Systems",
+        "type": "default.normal",
+        "video": "Scene02PartA1_0000_2-1-A1-6-Equations-Split-into-Two-3-3-Systems.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "219",
+        "duration": "3.650000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "2.2 A1: Doubly-Augmented Matrix & Row Swaps",
+        "type": "default.normal",
+        "video": "Scene02PartA1_0001_2-2-A1-Doubly-Augmented-Matrix-Row-Swaps.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "189",
+        "duration": "3.150000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "2.3 A1: One-Pass Gauss-Jordan to RREF",
+        "type": "default.normal",
+        "video": "Scene02PartA1_0002_2-3-A1-One-Pass-Gauss-Jordan-to-RREF.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "201",
+        "duration": "3.350000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "2.4 A1: Assemble Matrix H (Unique Solution)",
+        "type": "default.normal",
+        "video": "Scene02PartA1_0003_2-4-A1-Assemble-Matrix-H-Unique-Solution.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "168",
+        "duration": "2.800000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

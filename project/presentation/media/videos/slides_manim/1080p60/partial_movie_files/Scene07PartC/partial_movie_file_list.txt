@@ -1,0 +1,10 @@
+# This file records the segment order used by Manim.
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/ca1c4b1352af1d0a4f543856dbe6048f20d3f3e519904f9ba33a04e2ab5bd993.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/372c3b9ff15bb1eff7a037f8cfddcba1e4f8ec0127b962b93b12488c293a166f.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/e62d61a56dc81130b876689e078e21293d09b015a2d8f7fb86bf55ff47ff8bc9.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/dfff518dd1d45950a8bd9d2ce2554a0bcfd8dcf48d65601d24cb557c46271ae6.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/9111d21176c0fe8aa0b65a0c4c668d77ca16cef12c0e9aa8b308ceb6f8dc7340.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/91c4c45d10b386b50eb864ec4f61cd7c749cd3dc8665014bd7988d637c2d95be.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/414e0039a0b4f15b09e0c16a16587c3bf400ad519a13a0965d3ba21a98a11a12.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/0270432da95e31ec224752e7e21d1ad93df3078c8edb293770e4c7287cc1e666.mp4'
+file 'file:/run/media/murtaza/linux_drive/uni_stuff_git/sem_5/Linear Algebra/project/presentation/media/videos/slides_manim/1080p60/partial_movie_files/Scene07PartC/6d493f246986f66ec1f55ec91d30eadd355fd10601169ed1e2b5ae25140cd274.mp4'

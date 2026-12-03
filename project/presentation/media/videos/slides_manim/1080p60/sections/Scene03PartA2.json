@@ -1,0 +1,26 @@
+[
+    {
+        "name": "3.1 A2: Noisy 4th Point Causes Inconsistency",
+        "type": "default.normal",
+        "video": "Scene03PartA2_0000_3-1-A2-Noisy-4th-Point-Causes-Inconsistency.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "261",
+        "duration": "4.350000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "3.2 A2: Best Fit via Normal Equations",
+        "type": "default.normal",
+        "video": "Scene03PartA2_0001_3-2-A2-Best-Fit-via-Normal-Equations.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "216",
+        "duration": "3.600000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

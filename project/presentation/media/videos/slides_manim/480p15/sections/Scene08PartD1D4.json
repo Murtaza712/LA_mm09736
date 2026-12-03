@@ -1,0 +1,38 @@
+[
+    {
+        "name": "8.1 D1: Standard Matrices Built from T(e\u2081), T(e\u2082)",
+        "type": "default.normal",
+        "video": "Scene08PartD1D4_0000_8-1-D1-Standard-Matrices-Built-from-T-e1-T-e2.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "34",
+        "duration": "2.266341",
+        "avg_frame_rate": "522240/34811",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "8.2 D1: Translation Fails R\u00b2, Becomes 3D Shear in R\u00b3",
+        "type": "default.normal",
+        "video": "Scene08PartD1D4_0001_8-2-D1-Translation-Fails-R2-Becomes-3D-Shear-in-R3.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "52",
+        "duration": "3.466667",
+        "avg_frame_rate": "15/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "8.3 D4: Rotation Then Shear \u2260 Shear Then Rotation",
+        "type": "default.normal",
+        "video": "Scene08PartD1D4_0002_8-3-D4-Rotation-Then-Shear-Shear-Then-Rotation.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "44",
+        "duration": "2.933333",
+        "avg_frame_rate": "15/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

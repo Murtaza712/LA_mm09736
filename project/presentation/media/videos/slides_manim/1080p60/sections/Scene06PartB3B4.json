@@ -1,0 +1,26 @@
+[
+    {
+        "name": "6.1 B3: Rotate 30\u00b0 \u2192 Scale (2,1) \u2192 Mirror x-axis",
+        "type": "default.normal",
+        "video": "Scene06PartB3B4_0000_6-1-B3-Rotate-30-Scale-2-1-Mirror-x-axis.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "249",
+        "duration": "4.150000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "6.2 B3/B4: Non-Commutativity, det(M) = -2 & Plain Words",
+        "type": "default.normal",
+        "video": "Scene06PartB3B4_0001_6-2-B3-B4-Non-Commutativity-det-M-2-Plain-Words.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "195",
+        "duration": "3.250000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

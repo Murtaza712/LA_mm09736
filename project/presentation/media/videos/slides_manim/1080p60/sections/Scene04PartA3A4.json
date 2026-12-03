@@ -1,0 +1,26 @@
+[
+    {
+        "name": "4.1 A3: Collinear Points Make Column 2 Zero",
+        "type": "default.normal",
+        "video": "Scene04PartA3A4_0000_4-1-A3-Collinear-Points-Make-Column-2-Zero.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "249",
+        "duration": "4.150000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "4.2 A4: Why Collinear Markers Break AR Tracking",
+        "type": "default.normal",
+        "video": "Scene04PartA3A4_0001_4-2-A4-Why-Collinear-Markers-Break-AR-Tracking.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "267",
+        "duration": "4.450000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

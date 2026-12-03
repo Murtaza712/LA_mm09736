@@ -1,0 +1,26 @@
+[
+    {
+        "name": "5.1 B1: det(H) = 4 Equals Area Scale Factor",
+        "type": "default.normal",
+        "video": "Scene05PartB1B2_0000_5-1-B1-det-H-4-Equals-Area-Scale-Factor.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "225",
+        "duration": "3.750000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "5.2 B2: H\u207b\u00b9 Maps Screen Click (3, 3) -> Sprite (1, 1)",
+        "type": "default.normal",
+        "video": "Scene05PartB1B2_0001_5-2-B2-H-1-Maps-Screen-Click-3-3-Sprite-1-1.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "386",
+        "duration": "6.433333",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

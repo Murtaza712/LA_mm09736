@@ -1,0 +1,62 @@
+[
+    {
+        "name": "1.1 Intro: Sprite -> Screen Setup",
+        "type": "default.normal",
+        "video": "Scene01Intro_0000_1-1-Intro-Sprite-Screen-Setup.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "201",
+        "duration": "3.350000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "1.2 Step 1: Rotate 90\u00b0 CCW",
+        "type": "default.normal",
+        "video": "Scene01Intro_0001_1-2-Step-1-Rotate-90-CCW.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "138",
+        "duration": "2.300000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "1.3 Step 2: Uniform Scale \u00d72",
+        "type": "default.normal",
+        "video": "Scene01Intro_0002_1-3-Step-2-Uniform-Scale-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "147",
+        "duration": "2.450000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "1.4 Step 3: Translate +(5, 1)",
+        "type": "default.normal",
+        "video": "Scene01Intro_0003_1-4-Step-3-Translate-5-1.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "183",
+        "duration": "3.050000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "1.5 Teaser: What the 3D Camera Loses",
+        "type": "default.normal",
+        "video": "Scene01Intro_0004_1-5-Teaser-What-the-3D-Camera-Loses.mp4",
+        "width": 1920,
+        "height": 1080,
+        "nb_frames": "270",
+        "duration": "4.500000",
+        "avg_frame_rate": "60/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

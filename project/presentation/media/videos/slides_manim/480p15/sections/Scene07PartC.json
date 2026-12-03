@@ -1,0 +1,26 @@
+[
+    {
+        "name": "7.1 C1 & C2: 6D Affine Space vs 4D Similarity Subspace",
+        "type": "default.normal",
+        "video": "Scene07PartC_0000_7-1-C1-C2-6D-Affine-Space-vs-4D-Similarity-Subspace.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "54",
+        "duration": "3.600000",
+        "avg_frame_rate": "15/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "7.2 C3 & C4: Pure Rotations Fail & Collinear Dependence",
+        "type": "default.normal",
+        "video": "Scene07PartC_0001_7-2-C3-C4-Pure-Rotations-Fail-Collinear-Dependence.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "43",
+        "duration": "2.866667",
+        "avg_frame_rate": "15/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]

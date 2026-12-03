@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MATH 205 · Applied Project 5: Game Sprite and Camera</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    overflow: hidden;
+    font-family: "Cascadia Code", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    user-select: none;
+  }
+
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000000;
+  }
+
+  .hud {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(10, 10, 12, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    color: #94a3b8;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 20;
+  }
+
+  body:hover .hud, .hud.visible {
+    opacity: 1;
+  }
+
+  .hud button {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .hud button:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .slide-title {
+    color: #f1f5f9;
+    font-weight: 600;
+    min-width: 240px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .slide-num {
+    font-family: "Cascadia Code", monospace;
+    color: #22d3ee;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #22d3ee, #22c55e);
+    transition: width 0.3s ease;
+    z-index: 30;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <video id="vid" src="presentation_1080p60.mp4" preload="auto" playsinline></video>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<div class="hud visible" id="hud">
+  <button onclick="prevSlide()">← Prev</button>
+  <span class="slide-num" id="slideNum">1 / 25</span>
+  <span class="slide-title" id="slideTitle">Loading...</span>
+  <button id="playPauseBtn" onclick="togglePlay()">⏸ Pause (P)</button>
+  <button onclick="replaySlide()">↻ Replay (R)</button>
+  <button onclick="nextSlide()">Next →</button>
+  <button onclick="toggleFS()">⛶ Fullscreen (F)</button>
+</div>
+
+<script>
+  const SLIDES = [
+    {
+        "title": "1.1 Intro: Sprite -> Screen Setup",
+        "start": 0.0,
+        "end": 3.25
+    },
+    {
+        "title": "1.2 Step 1: Rotate 90\u00b0 CCW",
+        "start": 3.37,
+        "end": 5.55
+    },
+    {
+        "title": "1.3 Step 2: Uniform Scale \u00d72",
+        "start": 5.67,
+        "end": 8.0
+    },
+    {
+        "title": "1.4 Step 3: Translate +(5, 1)",
+        "start": 8.12,
+        "end": 11.05
+    },
+    {
+        "title": "1.5 Teaser: What the 3D Camera Loses",
+        "start": 11.17,
+        "end": 15.55
+    },
+    {
+        "title": "2.1 A1: 6 Equations Split into Two 3\u00d73 Systems",
+        "start": 15.67,
+        "end": 19.2
+    },
+    {
+        "title": "2.2 A1: Doubly-Augmented Matrix & Row Swaps",
+        "start": 19.32,
+        "end": 22.35
+    },
+    {
+        "title": "2.3 A1: One-Pass Gauss-Jordan to RREF",
+        "start": 22.47,
+        "end": 25.7
+    },
+    {
+        "title": "2.4 A1: Assemble Matrix H (Unique Solution)",
+        "start": 25.82,
+        "end": 28.5
+    },
+    {
+        "title": "3.1 A2: Noisy 4th Point Causes Inconsistency",
+        "start": 28.62,
+        "end": 32.85
+    },
+    {
+        "title": "3.2 A2: Best Fit via Normal Equations",
+        "start": 32.97,
+        "end": 36.45
+    },
+    {
+        "title": "4.1 A3: Collinear Points Make Column 2 Zero",
+        "start": 36.57,
+        "end": 40.6
+    },
+    {
+        "title": "4.2 A4: Why Collinear Markers Break AR Tracking",
+        "start": 40.72,
+        "end": 45.05
+    },
+    {
+        "title": "5.1 B1: det(H) = 4 Equals Area Scale Factor",
+        "start": 45.17,
+        "end": 48.8
+    },
+    {
+        "title": "5.2 B2: H\u207b\u00b9 Maps Screen Click (3, 3) -> Sprite (1, 1)",
+        "start": 48.92,
+        "end": 55.233
+    },
+    {
+        "title": "6.1 B3: Rotate 30\u00b0 \u2192 Scale (2,1) \u2192 Mirror x-axis",
+        "start": 55.353,
+        "end": 59.383
+    },
+    {
+        "title": "6.2 B3/B4: Non-Commutativity, det(M) = -2 & Plain Words",
+        "start": 59.503,
+        "end": 62.633
+    },
+    {
+        "title": "7.1 C1 & C2: 6D Affine Space vs 4D Similarity Subspace",
+        "start": 62.753,
+        "end": 66.183
+    },
+    {
+        "title": "7.2 C3 & C4: Pure Rotations Fail & Collinear Dependence",
+        "start": 66.303,
+        "end": 68.983
+    },
+    {
+        "title": "8.1 D1: Standard Matrices Built from T(e\u2081), T(e\u2082)",
+        "start": 69.103,
+        "end": 71.233
+    },
+    {
+        "title": "8.2 D1: Translation Fails R\u00b2, Becomes 3D Shear in R\u00b3",
+        "start": 71.353,
+        "end": 74.633
+    },
+    {
+        "title": "8.3 D4: Rotation Then Shear \u2260 Shear Then Rotation",
+        "start": 74.753,
+        "end": 77.533
+    },
+    {
+        "title": "9.1 D2: Camera P(x,y,z) = (x,y) Drops Depth z",
+        "start": 77.653,
+        "end": 80.883
+    },
+    {
+        "title": "9.2 D3: 30\u00b0 Tilt Separates z-Points & Tilts Kernel",
+        "start": 81.003,
+        "end": 84.433
+    },
+    {
+        "title": "9.3 Summary & Takeaways",
+        "start": 84.553,
+        "end": 86.733
+    }
+];
+
+  const vid = document.getElementById("vid");
+  const slideNum = document.getElementById("slideNum");
+  const slideTitle = document.getElementById("slideTitle");
+  const progress = document.getElementById("progress");
+  const hud = document.getElementById("hud");
+  const playPauseBtn = document.getElementById("playPauseBtn");
+
+  function syncPlayBtn() {
+    playPauseBtn.textContent = vid.paused ? "▶ Play (P)" : "⏸ Pause (P)";
+  }
+
+  function togglePlay() {
+    if (vid.paused) {
+      if (vid.currentTime >= SLIDES[idx].end - 0.05) {
+        vid.currentTime = SLIDES[idx].start;
+      }
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+    syncPlayBtn();
+    showHudBriefly();
+  }
+
+  vid.addEventListener("play", syncPlayBtn);
+  vid.addEventListener("pause", syncPlayBtn);
+
+  let idx = 0;
+  let hideTimer = null;
+
+  function showHudBriefly() {
+    hud.classList.add("visible");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => hud.classList.remove("visible"), 2200);
+  }
+
+  function updateUI() {
+    slideNum.textContent = `${idx + 1} / ${SLIDES.length}`;
+    slideTitle.textContent = SLIDES[idx].title;
+    progress.style.width = `${((idx + 1) / SLIDES.length) * 100}%`;
+  }
+
+  function playSlide(i) {
+    idx = Math.max(0, Math.min(SLIDES.length - 1, i));
+    updateUI();
+    vid.currentTime = SLIDES[idx].start;
+    vid.play().catch(() => {});
+    showHudBriefly();
+  }
+
+  function nextSlide() {
+    if (!vid.paused && vid.currentTime < SLIDES[idx].end - 0.15) {
+      vid.currentTime = SLIDES[idx].end;
+      vid.pause();
+      return;
+    }
+    if (idx < SLIDES.length - 1) playSlide(idx + 1);
+  }
+
+  function prevSlide() {
+    if (idx > 0) playSlide(idx - 1);
+    else playSlide(0);
+  }
+
+  function replaySlide() {
+    playSlide(idx);
+  }
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  function tick() {
+    if (!vid.paused && vid.currentTime >= SLIDES[idx].end) {
+      vid.pause();
+      vid.currentTime = SLIDES[idx].end;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === "p" || e.key === "P") {
+      togglePlay();
+    } else if (e.key === "r" || e.key === "R") {
+      replaySlide();
+    } else if (e.key === "f" || e.key === "F") {
+      toggleFS();
+    }
+  });
+
+  document.getElementById("stage").addEventListener("click", () => nextSlide());
+
+  vid.addEventListener("loadedmetadata", () => playSlide(0));
+  updateUI();
+  showHudBriefly();
+</script>
+</body>
+</html>

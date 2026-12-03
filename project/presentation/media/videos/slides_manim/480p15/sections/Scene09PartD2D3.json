@@ -1,0 +1,38 @@
+[
+    {
+        "name": "9.1 D2: Camera P(x,y,z) = (x,y) Drops Depth z",
+        "type": "default.normal",
+        "video": "Scene09PartD2D3_0000_9-1-D2-Camera-P-x-y-z-x-y-Drops-Depth-z.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "51",
+        "duration": "3.400000",
+        "avg_frame_rate": "15/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "9.2 D3: 30\u00b0 Tilt Separates z-Points & Tilts Kernel",
+        "type": "default.normal",
+        "video": "Scene09PartD2D3_0001_9-2-D3-30-Tilt-Separates-z-Points-Tilts-Kernel.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "54",
+        "duration": "3.599674",
+        "avg_frame_rate": "829440/55291",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    },
+    {
+        "name": "9.3 Summary & Takeaways",
+        "type": "default.normal",
+        "video": "Scene09PartD2D3_0002_9-3-Summary-Takeaways.mp4",
+        "width": 854,
+        "height": 480,
+        "nb_frames": "35",
+        "duration": "2.333008",
+        "avg_frame_rate": "35840/2389",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p"
+    }
+]
