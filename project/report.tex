@@ -1,0 +1,280 @@
+\documentclass[a4paper]{exam}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{titling}
+\usepackage{xcolor}
+
+% Header and footer (matching standard exam template)
+\pagestyle{headandfoot}
+\runningheadrule
+\runningfootrule
+\runningheader{MATH 205, Fall 2026}{Project 5: Game Sprite and Camera}{\theauthor}
+\runningfooter{}{Page \thepage\ of \numpages}{}
+\firstpageheader{}{}{}
+
+\printanswers
+
+\title{Applied Project 5: Game Sprite and Camera}
+\author{Murtaza, Farooq, Taha}
+\date{MATH 205 Linear Algebra\\Habib University\\Fall 2026}
+
+\qformat{{\large\bf \thequestion. \thequestiontitle}\hfill}
+\boxedpoints
+
+% Helper for compact augmented matrices inside solution boxes
+\newenvironment{augmat}[1]{%
+  \setlength{\arraycolsep}{3.5pt}%
+  \left[\begin{array}{#1}
+}{%
+  \end{array}\right]
+}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Contribution Statement:} \textit{(Update final member contributions across Parts A--D, figures, typesetting, and video before submission.)}
+
+\begin{questions}
+
+\titledquestion{Part A: Linear Systems (Module 1)}
+
+\textbf{Setup.} A triangular sprite has vertices $P_1 = (0,0)$, $P_2 = (4,0)$, $P_3 = (0,3)$, which are drawn on screen at $P'_1 = (5,1)$, $P'_2 = (5,9)$, $P'_3 = (-1,1)$ under the unknown affine map $x' = ax + by + t_x$, $y' = cx + dy + t_y$.
+
+\renewcommand{\partlabel}{\textbf{A\arabic{partno}.}}
+\begin{parts}
+
+\part Write the six equations for the six unknowns $a, b, t_x, c, d, t_y$. They split into two $3 \times 3$ systems with the \textit{same} coefficient matrix. Solve both by hand in one Gauss--Jordan pass.
+
+\begin{solution}
+\begin{enumerate}
+  \item Substituting each pair $P_i(x, y) \mapsto P'_i(x', y')$ into $ax + by + t_x = x'$ and $cx + dy + t_y = y'$ gives six linear equations:
+  \begin{align*}
+  P_1(0,0) \mapsto P'_1(5,1): & \quad 0a + 0b + 1t_x = 5, & 0c + 0d + 1t_y &= 1, \\
+  P_2(4,0) \mapsto P'_2(5,9): & \quad 4a + 0b + 1t_x = 5, & 4c + 0d + 1t_y &= 9, \\
+  P_3(0,3) \mapsto P'_3(-1,1): & \quad 0a + 3b + 1t_x = -1, & 0c + 3d + 1t_y &= 1.
+  \end{align*}
+
+  \item Since $(a,b,t_x)$ and $(c,d,t_y)$ do not mix, the equations split into two $3 \times 3$ systems with the exact same coefficient matrix $A$:
+  \[
+  \underbrace{\begin{bmatrix} 0 & 0 & 1 \\ 4 & 0 & 1 \\ 0 & 3 & 1 \end{bmatrix}}_{A}
+  \begin{bmatrix} a \\ b \\ t_x \end{bmatrix}
+  =
+  \underbrace{\begin{bmatrix} 5 \\ 5 \\ -1 \end{bmatrix}}_{\mathbf{b}_x},
+  \qquad
+  \underbrace{\begin{bmatrix} 0 & 0 & 1 \\ 4 & 0 & 1 \\ 0 & 3 & 1 \end{bmatrix}}_{A}
+  \begin{bmatrix} c \\ d \\ t_y \end{bmatrix}
+  =
+  \underbrace{\begin{bmatrix} 1 \\ 9 \\ 1 \end{bmatrix}}_{\mathbf{b}_y}.
+  \]
+
+  \item Forming the doubly-augmented matrix $[A \mid \mathbf{b}_x \mid \mathbf{b}_y]$ and solving both systems in one Gauss--Jordan pass:
+  \begin{align*}
+  \begin{augmat}{ccc|c|c}
+  0 & 0 & 1 & 5 & 1 \\
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1
+  \end{augmat}
+  &\xrightarrow{\substack{R_1 \leftrightarrow R_2 \\ R_2 \leftrightarrow R_3}}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1 \\
+  0 & 0 & 1 & 5 & 1
+  \end{augmat}
+  \xrightarrow{\substack{R_1 \leftarrow R_1 - R_3 \\ R_2 \leftarrow R_2 - R_3}}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 0 & 0 & 8 \\
+  0 & 3 & 0 & -6 & 0 \\
+  0 & 0 & 1 & 5 & 1
+  \end{augmat} \\
+  &\xrightarrow{\substack{R_1 \leftarrow \frac{1}{4}R_1 \\ R_2 \leftarrow \frac{1}{3}R_2}}
+  \begin{augmat}{ccc|c|c}
+  1 & 0 & 0 & 0 & 2 \\
+  0 & 1 & 0 & -2 & 0 \\
+  0 & 0 & 1 & 5 & 1
+  \end{augmat}.
+  \end{align*}
+
+  \item Every column of $A$ has a pivot ($\operatorname{rank}(A) = 3$), so the system has a \textbf{unique solution}:
+  \[
+  a = 0, \quad b = -2, \quad t_x = 5, \qquad c = 2, \quad d = 0, \quad t_y = 1.
+  \]
+\end{enumerate}
+\end{solution}
+
+\part A fourth sprite point $P_4 = (4, 3)$ was measured on screen at $(-1.4, 9.3)$. Set up the 4-point system (eight equations), show by row reduction that it is inconsistent, and find the best fit using the normal equations from the yellow box. Compare with your 3-point answer.
+
+\begin{solution}
+\begin{enumerate}
+  \item Appending $P_4(4,3) \mapsto P'_4(-1.4, 9.3)$ adds $4a + 3b + 1t_x = -1.4$ and $4c + 3d + 1t_y = 9.3$, giving an eight-equation overdetermined system $A_4 \mathbf{x} = \mathbf{b}_x$ and $A_4 \mathbf{y} = \mathbf{b}_y$ where
+  \[
+  A_4 = \begin{bmatrix} 0 & 0 & 1 \\ 4 & 0 & 1 \\ 0 & 3 & 1 \\ 4 & 3 & 1 \end{bmatrix}, \qquad
+  \mathbf{b}_x = \begin{bmatrix} 5 \\ 5 \\ -1 \\ -1.4 \end{bmatrix}, \qquad
+  \mathbf{b}_y = \begin{bmatrix} 1 \\ 9 \\ 1 \\ 9.3 \end{bmatrix}.
+  \]
+
+  \item Row-reducing $[A_4 \mid \mathbf{b}_x \mid \mathbf{b}_y]$ to test consistency:
+  \begin{gather*}
+  \begin{augmat}{ccc|c|c}
+  0 & 0 & 1 & 5 & 1 \\
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1 \\
+  4 & 3 & 1 & -1.4 & 9.3
+  \end{augmat}
+  \xrightarrow{\substack{R_1 \leftrightarrow R_2 \\ R_2 \leftrightarrow R_3}}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1 \\
+  0 & 0 & 1 & 5 & 1 \\
+  4 & 3 & 1 & -1.4 & 9.3
+  \end{augmat}
+  \xrightarrow{R_4 \leftarrow R_4 - R_1}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1 \\
+  0 & 0 & 1 & 5 & 1 \\
+  0 & 3 & 0 & -6.4 & 0.3
+  \end{augmat} \\
+  \xrightarrow{R_4 \leftarrow R_4 - R_2}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1 \\
+  0 & 0 & 1 & 5 & 1 \\
+  0 & 0 & -1 & -5.4 & -0.7
+  \end{augmat}
+  \xrightarrow{R_4 \leftarrow R_4 + R_3}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 3 & 1 & -1 & 1 \\
+  0 & 0 & 1 & 5 & 1 \\
+  0 & 0 & 0 & -0.4 & 0.3
+  \end{augmat}.
+  \end{gather*}
+  Row~4 yields the contradictions $0 = -0.4$ and $0 = 0.3$, so the 4-point system is \textbf{inconsistent (no exact solution)}.
+
+  \item Using the normal equations $A_4^T A_4 \mathbf{u} = A_4^T \mathbf{b}$:
+  \begin{align*}
+  A_4^T A_4 &=
+  \begin{bmatrix} 0 & 4 & 0 & 4 \\ 0 & 0 & 3 & 3 \\ 1 & 1 & 1 & 1 \end{bmatrix}
+  \begin{bmatrix} 0 & 0 & 1 \\ 4 & 0 & 1 \\ 0 & 3 & 1 \\ 4 & 3 & 1 \end{bmatrix}
+  =
+  \begin{bmatrix} 32 & 12 & 8 \\ 12 & 18 & 6 \\ 8 & 6 & 4 \end{bmatrix}, \\
+  A_4^T \mathbf{b}_x &=
+  \begin{bmatrix} 0(5)+4(5)+0(-1)+4(-1.4) \\ 0(5)+0(5)+3(-1)+3(-1.4) \\ 5+5-1-1.4 \end{bmatrix}
+  =
+  \begin{bmatrix} 14.4 \\ -7.2 \\ 7.6 \end{bmatrix}, \\
+  A_4^T \mathbf{b}_y &=
+  \begin{bmatrix} 0(1)+4(9)+0(1)+4(9.3) \\ 0(1)+0(9)+3(1)+3(9.3) \\ 1+9+1+9.3 \end{bmatrix}
+  =
+  \begin{bmatrix} 73.2 \\ 30.9 \\ 20.3 \end{bmatrix}.
+  \end{align*}
+
+  \item Solving $[A_4^T A_4 \mid A_4^T \mathbf{b}_x \mid A_4^T \mathbf{b}_y]$ by Gauss--Jordan elimination:
+  \begin{align*}
+  \begin{augmat}{ccc|c|c}
+  32 & 12 & 8 & 14.4 & 73.2 \\
+  12 & 18 & 6 & -7.2 & 30.9 \\
+  8 & 6 & 4 & 7.6 & 20.3
+  \end{augmat}
+  &\xrightarrow{\substack{R_1 \leftrightarrow R_3 \\ R_1 \leftarrow \frac{1}{8}R_1}}
+  \begin{augmat}{ccc|c|c}
+  1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
+  12 & 18 & 6 & -7.2 & 30.9 \\
+  32 & 12 & 8 & 14.4 & 73.2
+  \end{augmat} \\
+  &\xrightarrow{\substack{R_2 \leftarrow R_2 - 12R_1 \\ R_3 \leftarrow R_3 - 32R_1}}
+  \begin{augmat}{ccc|c|c}
+  1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
+  0 & 9 & 0 & -18.6 & 0.45 \\
+  0 & -12 & -8 & -16 & -8
+  \end{augmat} \\
+  &\xrightarrow{R_2 \leftarrow \frac{1}{9}R_2}
+  \begin{augmat}{ccc|c|c}
+  1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
+  0 & 1 & 0 & -\tfrac{31}{15} & 0.05 \\
+  0 & -12 & -8 & -16 & -8
+  \end{augmat} \\
+  &\xrightarrow{\substack{R_3 \leftarrow R_3 + 12R_2 \\ R_3 \leftarrow -\frac{1}{8}R_3}}
+  \begin{augmat}{ccc|c|c}
+  1 & 0.75 & 0.5 & 0.95 & 2.5375 \\
+  0 & 1 & 0 & -\tfrac{31}{15} & 0.05 \\
+  0 & 0 & 1 & 5.1 & 0.925
+  \end{augmat} \\
+  &\xrightarrow{R_1 \leftarrow R_1 - 0.75R_2 - 0.5R_3}
+  \begin{augmat}{ccc|c|c}
+  1 & 0 & 0 & -0.05 & 2.0375 \\
+  0 & 1 & 0 & -\tfrac{31}{15} & 0.05 \\
+  0 & 0 & 1 & 5.1 & 0.925
+  \end{augmat}.
+  \end{align*}
+  Thus the best-fit parameters are
+  \[
+  (a, b, t_x) = \left(-0.05,\, -\tfrac{31}{15},\, 5.1\right) \approx (-0.05,\, -2.0667,\, 5.1), \qquad
+  (c, d, t_y) = (2.0375,\, 0.05,\, 0.925).
+  \]
+
+  \item \textbf{Comparison with A1:} The exact 3-point map from A1 sends $P_4(4,3)$ to $(-1,9)$, whereas the measured screen point $(-1.4, 9.3)$ contains sensor noise of $(-0.4, +0.3)$. Least squares slightly adjusts every parameter from $(0,-2,5)$ and $(2,0,1)$ to minimize the sum of squared residuals across all four points rather than fitting three points exactly and leaving the entire error on $P_4$.
+\end{enumerate}
+\end{solution}
+
+\part Move $P_3$ to $(8, 0)$ so the three sprite points are collinear, with screen images $(5, 1), (5, 9), (5, 17)$. Show that the system no longer has a unique solution and give the solution family in parametric form.
+
+\begin{solution}
+\begin{enumerate}
+  \item With sprite points $(0,0), (4,0), (8,0)$ all on the line $y=0$, column~2 of the coefficient matrix is zero. Row-reducing $[A_{\text{col}} \mid \mathbf{b}_x \mid \mathbf{b}_y]$:
+  \begin{align*}
+  \begin{augmat}{ccc|c|c}
+  0 & 0 & 1 & 5 & 1 \\
+  4 & 0 & 1 & 5 & 9 \\
+  8 & 0 & 1 & 5 & 17
+  \end{augmat}
+  &\xrightarrow{R_1 \leftrightarrow R_2}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 0 & 1 & 5 & 1 \\
+  8 & 0 & 1 & 5 & 17
+  \end{augmat}
+  \xrightarrow{R_3 \leftarrow R_3 - 2R_1}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 1 & 5 & 9 \\
+  0 & 0 & 1 & 5 & 1 \\
+  0 & 0 & -1 & -5 & -1
+  \end{augmat} \\
+  &\xrightarrow{\substack{R_3 \leftarrow R_3 + R_2 \\ R_1 \leftarrow R_1 - R_2}}
+  \begin{augmat}{ccc|c|c}
+  4 & 0 & 0 & 0 & 8 \\
+  0 & 0 & 1 & 5 & 1 \\
+  0 & 0 & 0 & 0 & 0
+  \end{augmat}
+  \xrightarrow{R_1 \leftarrow \frac{1}{4}R_1}
+  \begin{augmat}{ccc|c|c}
+  1 & 0 & 0 & 0 & 2 \\
+  0 & 0 & 1 & 5 & 1 \\
+  0 & 0 & 0 & 0 & 0
+  \end{augmat}.
+  \end{align*}
+
+  \item The system is consistent (row~3 reduces to all zeros) with pivots in columns $1$ and $3$ only. Because column~$2$ has no pivot, $b = s$ and $d = t$ ($s,t \in \mathbb{R}$) are \textbf{free variables}, so there is no unique solution (\textbf{infinitely many solutions}).
+
+  \item Writing the solution family in parametric form:
+  \[
+  \begin{bmatrix} a \\ b \\ t_x \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 5 \end{bmatrix} + s\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+  \qquad
+  \begin{bmatrix} c \\ d \\ t_y \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} + t\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
+  \qquad (s, t \in \mathbb{R}),
+  \]
+  or equivalently $H = \begin{bmatrix} 0 & s & 5 \\ 2 & t & 1 \\ 0 & 0 & 1 \end{bmatrix}$ for any $s, t \in \mathbb{R}$.
+\end{enumerate}
+\end{solution}
+
+\part \textit{In plain words:} what the failure in A3 means for an AR app that tries to track a marker whose three tracked points lie in a straight line.
+
+\begin{solution}
+When an AR marker's three tracked points lie in a straight line, the camera can determine the marker's position and scale along that line, but receives zero information about stretching, shearing, or flipping perpendicular to the line (the free parameters $s$ and $t$). Consequently, infinitely many differently distorted sprites produce the exact same three screen dots, so the AR app cannot uniquely lock the marker's 2D orientation or shape.
+\end{solution}
+
+\end{parts}
+\end{questions}
+\end{document}
